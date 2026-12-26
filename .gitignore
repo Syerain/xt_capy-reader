@@ -49,4 +49,29 @@ TODO.md
 
 tmp/
 
-.claude/worktrees
+# Build and local release artifacts
+dist/
+
+# AI and vibe coding tooling
+.claude/
+.codex/
+.cursor/
+.dsh/
+.gemini/
+.opencode/
+.windsurf/
+.roo/
+.continue/
+.aider*
+.cursorrules
+.clinerules
+.windsurfrules
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+COPILOT.md
+opencode.json
+opencode.jsonc
+.github/copilot-instructions.md
+.github/instructions/
+.github/workflows/claude.yml
