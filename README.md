@@ -8,7 +8,7 @@ _CapyXT is a community fork of [Capy Reader](https://github.com/jocmp/capyreader
  <img src="https://hosted.weblate.org/widget/capy-reader/strings/svg-badge.svg" alt="Translation status" />
 </a>
 
-## Attribution
+## About
 
 CapyXT is an independent fork of Capy Reader and is not affiliated with the upstream project.
 
