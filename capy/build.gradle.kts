@@ -26,6 +26,7 @@ sqldelight {
 
 dependencies {
     implementation(libs.jsoup)
+    implementation(libs.jsch)
     compileOnly(libs.jspecify)
     api(project(":mallet"))
     implementation(libs.kotlinx.coroutines.core)

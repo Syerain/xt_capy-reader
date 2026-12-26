@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_panel_translation_title">翻译</string>
+    <string name="settings_section_translation_service">翻译服务</string>
+    <string name="settings_translation_title">API 与模型</string>
+    <string name="history_export_title">导出阅读历史</string>
+</resources>

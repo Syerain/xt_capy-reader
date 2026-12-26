@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_export_button_text">导出历史</string>
+    <string name="history_exporter_success">导出完成</string>
+    <string name="history_exporter_failure">导出失败</string>
+</resources>

@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Label
 import androidx.compose.material.icons.outlined.Delete
@@ -64,6 +66,8 @@ fun ArticleTopBar(
     isFullscreen: Boolean = false,
     onToggleFullscreen: () -> Unit = {},
     onClose: () -> Unit,
+    bionicReadingEnabled: Boolean = false,
+    onToggleBionicReading: () -> Unit = {},
 ) {
     val containerColor = MaterialTheme.colorScheme.surface
     val labelsActions = LocalLabelsActions.current
@@ -160,6 +164,11 @@ fun ArticleTopBar(
                                 }
                             }
                         }
+                        BionicReadingTopBarAction(
+                            enabled = bionicReadingEnabled,
+                            onToggle = onToggleBionicReading,
+                        )
+                        TranslationTopBarAction()
                         ToolbarTooltip(
                             message = stringResource(R.string.article_style_options)
                         ) {
@@ -193,6 +202,7 @@ fun ArticleTopBar(
         ModalBottomSheet(onDismissRequest = { setStyleSheetOpen(false) }) {
             Box(
                 modifier = Modifier
+                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = 16.dp)
                     .padding(bottom = 16.dp)
             ) {

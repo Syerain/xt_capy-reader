@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_reader_button">翻译文章</string>
+    <string name="translation_reader_hide">隐藏译文</string>
+    <string name="translation_reader_show">显示译文</string>
+    <string name="translation_reader_collapse_all">折叠全部译文</string>
+    <string name="translation_reader_expand_all">展开全部译文</string>
+    <string name="translation_reader_retranslate">重新翻译</string>
+    <string name="translation_reader_collapse_segment">折叠译文</string>
+    <string name="translation_reader_show_segment">显示译文</string>
+    <string name="translation_reader_translating">翻译中…</string>
+    <string name="translation_reader_failed">翻译失败</string>
+    <string name="translation_reader_retry">重试</string>
+    <string name="translation_reader_style_section">译文</string>
+    <string name="translation_reader_font_label">译文字体</string>
+    <string name="translation_reader_font_size_label">译文字号</string>
+</resources>

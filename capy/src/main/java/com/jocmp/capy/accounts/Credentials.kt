@@ -4,6 +4,7 @@ import com.jocmp.capy.ClientCertManager
 import com.jocmp.capy.accounts.feedbin.FeedbinCredentials
 import com.jocmp.capy.accounts.miniflux.MinifluxCredentials
 import com.jocmp.capy.accounts.reader.ReaderCredentials
+import com.jocmp.capy.accounts.ssh.SshTunnelClientConfig
 import com.jocmp.capy.common.optionalURL
 
 interface Credentials {
@@ -23,6 +24,7 @@ interface Credentials {
             url: String,
             clientCertAlias: String = "",
             clientCertManager: ClientCertManager = ClientCertManager { builder, _ -> builder },
+            sshTunnel: SshTunnelClientConfig? = null,
         ): Credentials {
             return when (source) {
                 Source.FEEDBIN -> FeedbinCredentials(username, password)
@@ -33,6 +35,7 @@ interface Credentials {
                     clientCertAlias = clientCertAlias,
                     source = source,
                     clientCertManager = clientCertManager,
+                    sshTunnel = sshTunnel,
                 )
                 Source.FRESHRSS,
                 Source.READER -> ReaderCredentials(
@@ -42,6 +45,7 @@ interface Credentials {
                     clientCertAlias = clientCertAlias,
                     source = source,
                     clientCertManager = clientCertManager,
+                    sshTunnel = sshTunnel,
                 )
 
                 Source.LOCAL -> throw UnsupportedOperationException()

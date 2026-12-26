@@ -31,6 +31,8 @@ data class ReaderStyle(
     val wrapPreformattedText: Boolean,
     val showImages: Boolean,
     val renderMath: Boolean = false,
+    val translationFontFamily: FontFamily? = null,
+    val translationFontSize: TextUnit = 14.sp,
 ) {
     val bodyTextStyle: TextStyle
         get() = TextStyle(
@@ -47,9 +49,17 @@ data class ReaderStyle(
             textAlign = titleAlignment,
         )
 
+    val translationTextStyle: TextStyle
+        get() = TextStyle(
+            fontFamily = translationFontFamily,
+            fontSize = translationFontSize,
+            lineHeight = translationFontSize * TRANSLATION_LINE_HEIGHT_RATIO,
+        )
+
     companion object {
         private const val LINE_HEIGHT_RATIO = 1.6f
         private const val TITLE_LINE_HEIGHT_RATIO = 1.25f
+        private const val TRANSLATION_LINE_HEIGHT_RATIO = 1.5f
 
         val default = ReaderStyle(
             fontFamily = null,
@@ -59,6 +69,8 @@ data class ReaderStyle(
             titleAlignment = TextAlign.Start,
             wrapPreformattedText = false,
             showImages = true,
+            translationFontFamily = null,
+            translationFontSize = 14.sp,
         )
     }
 }
@@ -80,6 +92,8 @@ fun rememberReaderStyle(
     val options = appPreferences.readerOptions
     val fontSize by options.fontSize.collectChangesWithCurrent()
     val fontOption by options.fontFamily.collectChangesWithCurrent()
+    val translationFontOption by options.translationFontFamily.collectChangesWithCurrent()
+    val translationFontSize by options.translationFontSize.collectChangesWithCurrent()
     val titleFontSize by options.titleFontSize.collectChangesWithCurrent()
     val titleAlignment by options.titleTextAlignment.collectChangesWithCurrent()
     val titleFollowsBodyFont by options.titleFollowsBodyFont.collectChangesWithCurrent()
@@ -109,6 +123,8 @@ fun rememberReaderStyle(
         wrapPreformattedText = horizontalPagination,
         showImages = showImages,
         renderMath = renderMath,
+        translationFontFamily = translationFontOption.toFontFamily(),
+        translationFontSize = translationFontSize.sp,
     )
 }
 

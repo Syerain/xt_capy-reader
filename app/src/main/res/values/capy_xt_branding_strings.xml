@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capy_xt_about_attribution_title">Attribution</string>
+    <string name="capy_xt_about_fork_notice">CapyXT is a fork of Capy Reader, licensed under GPLv3.</string>
+    <string name="capy_xt_about_branch_developer_title">Branch developer: Syerain</string>
+    <string name="capy_xt_about_original_developer_title">Original developer: jocmp</string>
+    <string name="capy_xt_about_original_project">Original project: Capy Reader</string>
+    <string name="capy_xt_about_branch_developer_link" translatable="false">github.com/Syerain</string>
+    <string name="capy_xt_about_original_project_link" translatable="false">github.com/jocmp/capyreader</string>
+</resources>

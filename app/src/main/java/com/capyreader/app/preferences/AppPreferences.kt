@@ -15,6 +15,7 @@ import com.jocmp.capy.articles.FontSize
 import com.jocmp.capy.articles.SortOrder
 import com.jocmp.capy.articles.TextAlignment
 import com.capyreader.app.preferences.AndroidPreferenceStore
+import com.capyreader.app.translation.TranslationProvider
 import com.jocmp.capy.preferences.Preference
 import com.jocmp.capy.preferences.PreferenceStore
 import com.jocmp.capy.preferences.getEnum
@@ -34,6 +35,9 @@ class AppPreferences(context: Context) {
 
     val accountID: Preference<String>
         get() = preferenceStore.getString("account_id")
+
+    val accountDataGeneration: Preference<Int>
+        get() = preferenceStore.getInt("account_data_generation", 0)
 
     val filter: Preference<ArticleFilter>
         get() = preferenceStore.getObject(
@@ -63,6 +67,24 @@ class AppPreferences(context: Context) {
     
     val pureBlackDarkMode: Preference<Boolean>
         get() = preferenceStore.getBoolean("pure_black_dark_mode", false)
+
+    val translationApiUrl: Preference<String>
+        get() = preferenceStore.getString("translation_api_url", "")
+
+    val translationApiProvider: Preference<TranslationProvider>
+        get() = preferenceStore.getEnum(
+            "translation_api_provider",
+            TranslationProvider.OPENAI_COMPATIBLE,
+        )
+
+    val translationApiKey: Preference<String>
+        get() = preferenceStore.getString("translation_api_key", "")
+
+    val translationModel: Preference<String>
+        get() = preferenceStore.getString("translation_model", "")
+
+    val translationTargetLanguage: Preference<String>
+        get() = preferenceStore.getString("translation_target_language", "简体中文")
 
     val accentColors: Preference<Boolean>
         get() = preferenceStore.getBoolean("accent_colors", false)
@@ -142,6 +164,9 @@ class AppPreferences(context: Context) {
         val renderMath: Preference<Boolean>
             get() = preferenceStore.getBoolean("article_render_math", false)
 
+        val bionicReadingEnabled: Preference<Boolean>
+            get() = preferenceStore.getBoolean("article_bionic_reading", false)
+
         val enableHorizontaPagination: Preference<Boolean>
             get() = preferenceStore.getBoolean("article_enable_horizontal_pagination", false)
 
@@ -153,6 +178,12 @@ class AppPreferences(context: Context) {
 
         val titleFollowsBodyFont: Preference<Boolean>
             get() = preferenceStore.getBoolean("article_title_follows_body_font", false)
+
+        val translationFontSize: Preference<Int>
+            get() = preferenceStore.getInt("article_translation_font_size", 14)
+
+        val translationFontFamily: Preference<FontOption>
+            get() = preferenceStore.getEnum("article_translation_font_family", FontOption.default)
     }
 
     class ArticleListOptions(private val preferenceStore: PreferenceStore) {

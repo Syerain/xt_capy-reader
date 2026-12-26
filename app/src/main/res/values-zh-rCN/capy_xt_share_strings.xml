@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capy_xt_share_sheet_title">分享文章</string>
+    <string name="capy_xt_share_image_title">渲染为图片并导出到相册</string>
+    <string name="capy_xt_share_image_summary">将完整文章保存为 JPEG 图片，目录：Download/capy-xt/export/img</string>
+    <string name="capy_xt_share_rss_title">导出单条 RSS 消息文件</string>
+    <string name="capy_xt_share_rss_summary">将本文保存为 RSS 2.0 单条 item 文件，目录：Download/capy-xt/export/rss</string>
+    <string name="capy_xt_share_link_title">分享链接</string>
+    <string name="capy_xt_share_link_summary">通过其他应用发送文章链接</string>
+    <string name="capy_xt_share_image_exporting">正在导出文章图片…</string>
+    <string name="capy_xt_share_image_success">文章图片已保存到 Download/capy-xt/export/img</string>
+    <string name="capy_xt_share_image_failure">导出文章图片失败</string>
+    <string name="capy_xt_share_rss_exporting">正在导出 RSS 文件…</string>
+    <string name="capy_xt_share_rss_success">RSS 文件已保存到 Download/capy-xt/export/rss</string>
+    <string name="capy_xt_share_rss_failure">导出 RSS 文件失败</string>
+    <string name="capy_xt_share_link_unavailable">这篇文章没有可分享的链接</string>
+    <string name="capy_xt_share_image_unavailable">图片无法加载</string>
+</resources>

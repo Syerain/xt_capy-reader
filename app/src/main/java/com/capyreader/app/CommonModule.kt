@@ -3,6 +3,7 @@ package com.capyreader.app
 import android.webkit.WebSettings
 import com.capyreader.app.common.AndroidDatabaseProvider
 import com.capyreader.app.common.AndroidClientCertManager
+import com.capyreader.app.common.AndroidSecretCipher
 import com.capyreader.app.common.AppFaviconPolicy
 import com.capyreader.app.common.SharedPreferenceStoreProvider
 import com.capyreader.app.preferences.AppPreferences
@@ -11,7 +12,9 @@ import com.jocmp.capy.AccountManager
 import com.jocmp.capy.ClientCertManager
 import com.jocmp.capy.DatabaseProvider
 import com.jocmp.capy.PreferenceStoreProvider
+import com.jocmp.capy.SecretCipher
 import com.jocmp.capy.accounts.httpClientBuilder
+import com.jocmp.capy.accounts.ssh.SshTunnelManager
 import okhttp3.OkHttpClient
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
@@ -24,6 +27,8 @@ internal val common = module {
     single<PreferenceStoreProvider> { SharedPreferenceStoreProvider(get()) }
     single<DatabaseProvider> { AndroidDatabaseProvider(context = get()) }
     single<ClientCertManager> { AndroidClientCertManager(context = get()) }
+    single<SecretCipher> { AndroidSecretCipher() }
+    single { SshTunnelManager(secretCipher = get()) }
     single {
         val userAgent = lazy { WebSettings.getDefaultUserAgent(androidContext()) }
         AccountManager(
@@ -35,6 +40,8 @@ internal val common = module {
             clientCertManager = get(),
             userAgent = { userAgent.value },
             acceptLanguage = Locale.getDefault().toAcceptLanguageTag(),
+            sshTunnelManager = get(),
+            secretCipher = get(),
         )
     }
     single { AppPreferences(get()) }

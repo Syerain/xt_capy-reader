@@ -28,11 +28,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.capyreader.app"
+        applicationId = "cc.moonlink.capyxt"
         minSdk = 30
         targetSdk = 36
-        versionCode = 1219
-        versionName = "2026.12.1219"
+        versionCode = 12193
+        versionName = "2026.12.1219-XT3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -94,12 +94,8 @@ android {
             )
             signingConfig = signingConfigs.getByName("release")
         }
-        debug {
-            applicationIdSuffix = ".debug"
-        }
         create("nightly") {
             initWith(getByName("release"))
-            applicationIdSuffix = ".nightly"
             // https://developer.android.com/build/build-variants#resolve_matching_errors
             matchingFallbacks += "release"
         }

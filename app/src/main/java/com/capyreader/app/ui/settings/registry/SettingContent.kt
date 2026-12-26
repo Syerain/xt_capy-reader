@@ -9,6 +9,7 @@ import com.capyreader.app.ui.settings.panels.ArticleListFontSizeRow
 import com.capyreader.app.ui.settings.panels.ArticleListPreviewRow
 import com.capyreader.app.ui.settings.panels.AutoDeleteRow
 import com.capyreader.app.ui.settings.panels.BackActionRow
+import com.capyreader.app.ui.settings.panels.BionicReadingRow
 import com.capyreader.app.ui.settings.panels.ClearArticlesRow
 import com.capyreader.app.ui.settings.panels.ConfirmMarkAllReadRow
 import com.capyreader.app.ui.settings.panels.CrashLogsRow
@@ -16,6 +17,7 @@ import com.capyreader.app.ui.settings.panels.CrashReportingRow
 import com.capyreader.app.ui.settings.panels.EInkScrollbarRow
 import com.capyreader.app.ui.settings.panels.FiltersRow
 import com.capyreader.app.ui.settings.panels.HorizontalPaginationRow
+import com.capyreader.app.ui.settings.panels.HistoryExportRow
 import com.capyreader.app.ui.settings.panels.ImagePreviewRow
 import com.capyreader.app.ui.settings.panels.InAppBrowserRow
 import com.capyreader.app.ui.settings.panels.KeepScreenOnRow
@@ -50,6 +52,7 @@ import com.capyreader.app.ui.settings.panels.TapToPageRow
 import com.capyreader.app.ui.settings.panels.TestNotificationSettingRow
 import com.capyreader.app.ui.settings.panels.ThemeModeRow
 import com.capyreader.app.ui.settings.panels.ThemeRow
+import com.capyreader.app.ui.settings.panels.TranslationSettingsRow
 import com.capyreader.app.ui.settings.panels.UnreadBadgesRow
 
 @Composable
@@ -90,6 +93,7 @@ fun SettingContent(
         Setting.STICKY_FULL_CONTENT -> StickyFullContentRow()
         Setting.PIN_TOOLBARS -> PinToolbarsRow()
         Setting.RENDER_MATH -> RenderMathRow()
+        Setting.BIONIC_READING -> BionicReadingRow()
         Setting.IN_APP_BROWSER -> InAppBrowserRow()
         Setting.READER_SWIPE_DOWN -> ReaderSwipeDownRow()
         Setting.READER_SWIPE_UP -> ReaderSwipeUpRow()
@@ -104,9 +108,11 @@ fun SettingContent(
         Setting.PAGE_TURN_KEYS -> PageTurnKeysRow()
         Setting.KEEP_SCREEN_ON -> KeepScreenOnRow()
         Setting.AUTO_DELETE -> AutoDeleteRow()
+        Setting.HISTORY_EXPORT -> HistoryExportRow()
         Setting.CLEAR_ARTICLES -> ClearArticlesRow()
         Setting.CRASH_REPORTING -> CrashReportingRow()
         Setting.CRASH_LOGS -> CrashLogsRow()
         Setting.TEST_NOTIFICATION -> TestNotificationSettingRow()
+        Setting.TRANSLATION -> TranslationSettingsRow()
     }
 }

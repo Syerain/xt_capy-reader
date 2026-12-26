@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_panel_translation_title">Translation</string>
+    <string name="settings_section_translation_service">Translation service</string>
+    <string name="settings_translation_title">API and model</string>
+    <string name="history_export_title">Export reading history</string>
+</resources>

@@ -70,6 +70,9 @@ fun AuthFields(
     onClearClientCert: () -> Unit = {},
     clientCertAlias: String = "",
     setApiTokenPreference: (Boolean) -> Unit = {},
+    additionalFields: (@Composable () -> Unit)? = null,
+    inputsEnabled: Boolean = true,
+    submitEnabled: Boolean = true,
 ) {
     val hasApiToken = source == Source.MINIFLUX_TOKEN
     val showApiTokenToggle = source == Source.MINIFLUX || hasApiToken
@@ -103,7 +106,7 @@ fun AuthFields(
                 value = username,
                 onValueChange = onUsernameChange,
                 singleLine = true,
-                enabled = !readOnlyUsername,
+                enabled = !readOnlyUsername && inputsEnabled,
                 readOnly = readOnlyUsername,
                 label = {
                     Text(stringResource(source.usernameKey))
@@ -123,6 +126,7 @@ fun AuthFields(
                 TextField(
                     value = password,
                     onValueChange = onPasswordChange,
+                    enabled = inputsEnabled,
                     label = {
                         Text(stringResource(R.string.auth_fields_miniflux_api_token))
                     },
@@ -140,6 +144,7 @@ fun AuthFields(
                 TextField(
                     value = password,
                     onValueChange = onPasswordChange,
+                    enabled = inputsEnabled,
                     label = {
                         Text(stringResource(source.passwordKey))
                     },
@@ -169,7 +174,8 @@ fun AuthFields(
                         }
 
                         IconButton(
-                            onClick = { setPasswordVisibility(!showPassword) }
+                            onClick = { setPasswordVisibility(!showPassword) },
+                            enabled = inputsEnabled,
                         ) {
                             Icon(imageVector = image, stringResource(contentDescription))
                         }
@@ -181,6 +187,7 @@ fun AuthFields(
                 if (showApiTokenToggle) {
                     TextButton(
                         onClick = { setApiTokenPreference(!hasApiToken) },
+                        enabled = inputsEnabled,
                     ) {
                         Text(
                             stringResource(
@@ -198,16 +205,20 @@ fun AuthFields(
                     AdvancedOptions(
                         expanded = showAdvanced,
                         onToggle = { setShowAdvanced(!showAdvanced) },
+                        enabled = inputsEnabled,
                     ) {
                         CertificateField(
                             onChooseClientCert = onChooseClientCert,
                             onClearClientCert = onClearClientCert,
                             certAlias = clientCertAlias,
+                            enabled = inputsEnabled,
                         )
                     }
                 }
             }
         }
+
+        additionalFields?.invoke()
 
         errorMessage?.let { message ->
             ErrorAlert(message = message)
@@ -217,7 +228,7 @@ fun AuthFields(
         ) {
             Button(
                 onClick = submit,
-                enabled = !loading,
+                enabled = !loading && submitEnabled,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(stringResource(R.string.auth_fields_log_in_button))
@@ -234,11 +245,13 @@ fun CertificateField(
     onChooseClientCert: () -> Unit,
     onClearClientCert: () -> Unit,
     certAlias: String,
+    enabled: Boolean = true,
 ) {
     TextField(
         value = certAlias,
         onValueChange = {},
         singleLine = true,
+        enabled = enabled,
         label = {
             Text(stringResource(R.string.auth_fields_client_certificate))
         },
@@ -249,7 +262,8 @@ fun CertificateField(
         trailingIcon = {
             if (certAlias.isNotBlank()) {
                 IconButton(
-                    onClick = onClearClientCert
+                    onClick = onClearClientCert,
+                    enabled = enabled,
                 ) {
                     Icon(
                         imageVector = Icons.Filled.RemoveCircleOutline,
@@ -260,9 +274,9 @@ fun CertificateField(
         },
         interactionSource = remember { MutableInteractionSource() }
             .also { interactionSource ->
-                LaunchedEffect(interactionSource) {
+                LaunchedEffect(interactionSource, enabled) {
                     interactionSource.interactions.collect {
-                        if (it is PressInteraction.Release) {
+                        if (enabled && it is PressInteraction.Release) {
                             onChooseClientCert()
                         }
                     }
@@ -275,6 +289,7 @@ fun CertificateField(
 private fun AdvancedOptions(
     expanded: Boolean,
     onToggle: () -> Unit,
+    enabled: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     Column(
@@ -284,7 +299,7 @@ private fun AdvancedOptions(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .clip(RoundedCornerShape(8.dp))
-                .clickable { onToggle() }
+                .clickable(enabled = enabled) { onToggle() }
                 .padding(end = 12.dp)
         ) {
             IconDropdown(

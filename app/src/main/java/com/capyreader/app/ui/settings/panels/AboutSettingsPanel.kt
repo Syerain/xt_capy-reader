@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.VolunteerActivism
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -48,7 +49,7 @@ fun AboutSettingsPanel() {
     val copyVersionToClipboard = {
         scope.launch {
             clipboard.setClipEntry(
-                ClipEntry(ClipData.newPlainText("", "Capy Reader $VERSION_NAME"))
+                ClipEntry(ClipData.newPlainText("", "CapyXT $VERSION_NAME"))
             )
         }
     }
@@ -113,6 +114,45 @@ fun AboutSettingsPanel() {
             }
         }
         HorizontalDivider()
+        FormSection(title = stringResource(R.string.capy_xt_about_attribution_title)) {
+            Text(
+                text = stringResource(R.string.capy_xt_about_fork_notice),
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(horizontal = 16.dp),
+            )
+            Box(
+                modifier = Modifier.clickable {
+                    linkOpener.open(Branding.BRANCH_DEVELOPER_URL.toUri())
+                }
+            ) {
+                ListItem(
+                    headlineContent = {
+                        Text(stringResource(R.string.capy_xt_about_branch_developer_title))
+                    },
+                    supportingContent = {
+                        Text(stringResource(R.string.capy_xt_about_branch_developer_link))
+                    },
+                )
+            }
+            Box(
+                modifier = Modifier.clickable {
+                    linkOpener.open(Branding.ORIGINAL_PROJECT_URL.toUri())
+                }
+            ) {
+                ListItem(
+                    headlineContent = {
+                        Text(stringResource(R.string.capy_xt_about_original_developer_title))
+                    },
+                    supportingContent = {
+                        Column {
+                            Text(stringResource(R.string.capy_xt_about_original_project))
+                            Text(stringResource(R.string.capy_xt_about_original_project_link))
+                        }
+                    },
+                )
+            }
+        }
+        HorizontalDivider()
         FormSection {
             Box(Modifier.padding(horizontal = 4.dp)) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -126,6 +166,12 @@ fun AboutSettingsPanel() {
         }
         Spacer(Modifier.height(16.dp))
     }
+}
+
+private object Branding {
+    const val BRANCH_DEVELOPER_URL = "https://github.com/Syerain"
+
+    const val ORIGINAL_PROJECT_URL = "https://github.com/jocmp/capyreader"
 }
 
 private object Support {

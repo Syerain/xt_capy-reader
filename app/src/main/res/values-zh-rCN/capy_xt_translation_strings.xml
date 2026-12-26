@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_provider_label">API 服务商</string>
+    <string name="translation_provider_openai_compatible">OpenAI 兼容接口</string>
+    <string name="translation_provider_opencode_go">OpenCode Go（OpenAI 兼容）</string>
+    <string name="translation_opencode_go_endpoint_helper">OpenCode Go 的聊天请求固定使用 https://opencode.ai/inference/go/openai/v1，模型列表来自 https://opencode.ai/inference/go/v1/models，并仅保留支持 chat-completions 的模型。</string>
+    <string name="translation_opencode_go_api_key_label">OpenCode Go API Key</string>
+    <string name="translation_opencode_go_key_helper">OpenCode Go 必须填写 API Key。请求会标识为 CapyXT，并携带稳定的 OpenCode 会话 ID。</string>
+    <string name="translation_error_opencode_key_missing">OpenCode Go 必须填写 API Key，请在“设置 &gt; 翻译”中配置。</string>
+    <string name="translation_api_url_label">API 地址</string>
+    <string name="translation_api_url_helper">可填写 https://host/v1 这样的基础地址，或完整的 https://host/v1/chat/completions 地址；只填域名时会自动补上 /v1。</string>
+    <string name="translation_api_key_label">API Key（选填）</string>
+    <string name="translation_api_key_helper">以明文保存在本应用的私有设置中；接口不需要密钥时可留空。</string>
+    <string name="translation_show_api_key">显示 API Key</string>
+    <string name="translation_hide_api_key">隐藏 API Key</string>
+    <string name="translation_model_label">模型 ID</string>
+    <string name="translation_model_helper">可手动填写模型 ID，也可从服务获取列表后选择。</string>
+    <string name="translation_fetch_models">获取模型列表</string>
+    <string name="translation_refresh_models">刷新模型</string>
+    <string name="translation_fetching_models">正在获取模型…</string>
+    <string name="translation_choose_model_title">选择模型</string>
+    <string name="translation_cancel">取消</string>
+    <string name="translation_target_language_label">目标语言</string>
+    <string name="translation_target_language_helper">可选择预置语言，也可直接输入任意语言名称。</string>
+    <string name="translation_choose_language">选择语言</string>
+    <string name="translation_settings_appearance_section">外观</string>
+    <string name="translation_font_size_label">译文字号</string>
+    <string name="translation_font_family_label">译文字体</string>
+
+    <string name="translation_models_load_failed">获取模型列表失败：%1$s</string>
+    <string name="translation_models_empty">服务没有返回可用模型，你仍可以手动填写模型 ID。</string>
+
+    <string name="translation_error_not_configured">请先在“翻译”设置中填写 API 地址和模型。</string>
+    <string name="translation_error_no_content">这篇文章没有可翻译的文本。</string>
+    <string name="translation_error_cancelled">翻译已取消。</string>
+    <string name="translation_error_unknown">翻译失败。</string>
+    <string name="translation_error_invalid_url">请输入有效的 http(s) API 地址。</string>
+    <string name="translation_error_invalid_models_response">翻译服务返回的模型列表格式无法识别。</string>
+    <string name="translation_error_invalid_response">翻译服务返回了无法识别的内容。</string>
+    <string name="translation_error_empty_response">翻译服务返回了空响应。</string>
+    <string name="translation_error_http_status">翻译服务返回 HTTP %1$d。</string>
+    <string name="translation_error_http">翻译服务返回 HTTP %1$d：%2$s</string>
+    <string name="translation_error_timeout">翻译请求超时。</string>
+    <string name="translation_error_network_generic">连接翻译服务时发生网络错误。</string>
+    <string name="translation_error_network">网络错误：%1$s</string>
+
+    <string-array name="translation_preset_languages">
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>English</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Português</item>
+        <item>Italiano</item>
+        <item>Русский</item>
+        <item>العربية</item>
+    </string-array>
+</resources>

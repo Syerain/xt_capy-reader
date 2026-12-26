@@ -58,6 +58,8 @@ fun ArticleReaderContent(
             ArticleHeader(
                 article = article,
                 onOpenLink = onOpenExternalLink,
+                idToIndex = flattened?.idToIndex.orEmpty(),
+                actions = actions,
             )
 
             audioEnclosures.forEach { enclosure ->

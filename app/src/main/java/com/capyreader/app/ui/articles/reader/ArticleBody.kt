@@ -32,6 +32,7 @@ fun ArticleBody(
                     idToIndex = article.idToIndex,
                     actions = actions,
                     allowHorizontalScroll = true,
+                    elementPath = index.toString(),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }

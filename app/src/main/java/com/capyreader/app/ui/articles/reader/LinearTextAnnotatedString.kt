@@ -62,6 +62,7 @@ fun LinearText.toAnnotatedString(
     idToIndex: Map<String, Int>,
     onLinkClick: (url: String, elementIndex: Int?) -> Unit,
     renderedMath: Set<LinearTextAnnotation> = emptySet(),
+    bionicReading: Boolean = false,
 ): AnnotatedString {
     val colors = MaterialTheme.colorScheme
     val baseSize = LocalTextStyle.current.fontSize
@@ -120,6 +121,10 @@ fun LinearText.toAnnotatedString(
             if (style != null) {
                 addStyle(style = style, start = annotation.start, end = annotation.endExclusive)
             }
+        }
+
+        if (bionicReading && blockStyle == LinearTextBlockStyle.TEXT) {
+            addBionicReadingSpans(linearText = this@toAnnotatedString)
         }
     }
 }

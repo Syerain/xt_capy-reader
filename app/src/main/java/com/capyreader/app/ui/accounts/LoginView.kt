@@ -57,6 +57,10 @@ fun LoginView(
     loading: Boolean = false,
     errorMessage: String? = null,
     onUseApiTokenChange: (Boolean) -> Unit = {},
+    additionalFields: (@Composable () -> Unit)? = null,
+    showUrlField: Boolean = true,
+    inputsEnabled: Boolean = true,
+    submitEnabled: Boolean = true,
 ) {
     Scaffold(
         topBar = {
@@ -99,10 +103,11 @@ fun LoginView(
                     Column(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        if (source.hasCustomURL) {
+                        if (source.hasCustomURL && showUrlField) {
                             UrlField(
                                 onChange = onUrlChange,
                                 url = url,
+                                enabled = inputsEnabled,
                                 placeholder = {
                                     Text(stringResource(R.string.auth_fields_api_url_placeholder))
                                 }
@@ -124,6 +129,9 @@ fun LoginView(
                             onClearClientCert = onClearClientCert,
                             clientCertAlias = clientCertAlias,
                             setApiTokenPreference = onUseApiTokenChange,
+                            additionalFields = additionalFields,
+                            inputsEnabled = inputsEnabled,
+                            submitEnabled = submitEnabled,
                         )
                     }
                 }
@@ -137,10 +145,12 @@ fun UrlField(
     onChange: (url: String) -> Unit,
     placeholder: (@Composable () -> Unit)? = null,
     url: String,
+    enabled: Boolean = true,
 ) {
     TextField(
         value = url,
         onValueChange = onChange,
+        enabled = enabled,
         singleLine = true,
         placeholder = placeholder,
         label = {

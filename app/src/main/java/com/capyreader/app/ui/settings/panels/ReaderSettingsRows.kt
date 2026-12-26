@@ -70,6 +70,20 @@ fun RenderMathRow(viewModel: DisplaySettingsViewModel = koinViewModel()) {
 }
 
 @Composable
+fun BionicReadingRow(viewModel: DisplaySettingsViewModel = koinViewModel()) {
+    val bionicReading by viewModel.bionicReading.collectChangesWithCurrent()
+
+    RowItem {
+        TextSwitch(
+            checked = bionicReading,
+            onCheckedChange = viewModel::updateBionicReading,
+            title = stringResource(R.string.settings_reader_bionic_reading_title),
+            subtitle = stringResource(R.string.settings_reader_bionic_reading_subtitle),
+        )
+    }
+}
+
+@Composable
 fun InAppBrowserRow(viewModel: GeneralSettingsViewModel = koinViewModel()) {
     RowItem {
         TextSwitch(

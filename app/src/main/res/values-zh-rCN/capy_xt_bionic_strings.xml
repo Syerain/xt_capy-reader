@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_bionic_reading_enable">开启仿生阅读</string>
+    <string name="reader_bionic_reading_disable">关闭仿生阅读</string>
+    <string name="settings_reader_bionic_reading_title">仿生阅读特性</string>
+    <string name="settings_reader_bionic_reading_subtitle">新打开的文章默认加粗英文等单词的前部字母，辅助视线定位；阅读页工具栏可只对当前文章单次开关，不改变此默认值。</string>
+</resources>

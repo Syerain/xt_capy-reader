@@ -5,6 +5,8 @@ import com.jocmp.capy.accounts.Credentials
 import com.jocmp.capy.accounts.Source
 import com.jocmp.capy.accounts.baseHttpClient
 import com.jocmp.capy.accounts.clientCertAlias
+import com.jocmp.capy.accounts.ssh.SshTunnelClientConfig
+import com.jocmp.capy.accounts.ssh.applySshTunnel
 import com.jocmp.readerclient.GoogleReader
 import com.jocmp.readerclient.GoogleReader.Companion.UNAUTHORIZED_MESSAGE
 
@@ -15,6 +17,7 @@ data class ReaderCredentials(
     override val clientCertAlias: String = "",
     override val source: Source,
     private val clientCertManager: ClientCertManager = ClientCertManager { builder, _ -> builder },
+    private val sshTunnel: SshTunnelClientConfig? = null,
 ) : Credentials {
     override suspend fun verify(): Result<Credentials> {
         try {
@@ -25,6 +28,7 @@ data class ReaderCredentials(
                 client = baseHttpClient()
                     .newBuilder()
                     .clientCertAlias(clientCertManager, clientCertAlias)
+                    .applySshTunnel(sshTunnel)
                     .build()
             )
 

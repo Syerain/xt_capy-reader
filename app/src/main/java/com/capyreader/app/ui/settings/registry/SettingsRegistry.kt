@@ -115,6 +115,7 @@ object SettingsRegistry {
                         Setting.STICKY_FULL_CONTENT,
                         Setting.PIN_TOOLBARS,
                         Setting.RENDER_MATH,
+                        Setting.BIONIC_READING,
                     ),
                 ),
                 SettingsSection(
@@ -128,6 +129,13 @@ object SettingsRegistry {
                         Setting.READER_SWIPE_UP,
                         Setting.HORIZONTAL_PAGINATION,
                     ),
+                ),
+            )
+
+            SettingsPanel.Translation -> listOf(
+                SettingsSection(
+                    title = R.string.settings_section_translation_service,
+                    settings = listOf(Setting.TRANSLATION),
                 ),
             )
 
@@ -156,7 +164,11 @@ object SettingsRegistry {
             SettingsPanel.Advanced -> listOf(
                 SettingsSection(
                     title = R.string.settings_section_storage,
-                    settings = listOf(Setting.AUTO_DELETE, Setting.CLEAR_ARTICLES),
+                    settings = listOf(
+                        Setting.AUTO_DELETE,
+                        Setting.HISTORY_EXPORT,
+                        Setting.CLEAR_ARTICLES,
+                    ),
                 ),
                 SettingsSection(
                     title = R.string.settings_section_privacy,
@@ -222,6 +234,7 @@ object SettingsRegistry {
             Setting.STICKY_FULL_CONTENT -> R.string.settings_option_full_content_title
             Setting.PIN_TOOLBARS -> R.string.settings_options_reader_pin_top_toolbar
             Setting.RENDER_MATH -> R.string.settings_reader_render_math_title
+            Setting.BIONIC_READING -> R.string.settings_reader_bionic_reading_title
             Setting.IN_APP_BROWSER -> R.string.settings_option_in_app_browser
             Setting.READER_SWIPE_DOWN -> R.string.settings_gestures_reader_swipe_down
             Setting.READER_SWIPE_UP -> R.string.settings_gestures_reader_swipe_up
@@ -236,10 +249,12 @@ object SettingsRegistry {
             Setting.PURE_BLACK -> R.string.settings_pure_black_dark_mode
             Setting.ACCENT_COLORS -> R.string.settings_accent_colors
             Setting.AUTO_DELETE -> R.string.settings_auto_delete_articles_title
+            Setting.HISTORY_EXPORT -> R.string.history_export_title
             Setting.CLEAR_ARTICLES -> R.string.settings_clear_all_articles_button
             Setting.CRASH_REPORTING -> R.string.crash_reporting_checkbox_title
             Setting.CRASH_LOGS -> R.string.crash_log_export_item_title
             Setting.TEST_NOTIFICATION -> null
+            Setting.TRANSLATION -> R.string.settings_translation_title
         }
     }
 
@@ -270,6 +285,7 @@ object SettingsRegistry {
                 R.string.mark_read_position_floating_action_button,
             )
             Setting.STICKY_FULL_CONTENT -> listOf(R.string.settings_option_full_content_subtitle)
+            Setting.BIONIC_READING -> listOf(R.string.settings_reader_bionic_reading_subtitle)
             Setting.HORIZONTAL_PAGINATION -> listOf(R.string.settings_gestures_enable_horizontal_pagination_subtitle)
             Setting.REDUCE_MOTION -> listOf(R.string.settings_reduce_motion_subtitle)
             Setting.TAP_TO_PAGE -> listOf(R.string.settings_e_ink_tap_to_page_subtitle)

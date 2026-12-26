@@ -66,6 +66,8 @@ class DisplaySettingsViewModel(
 
     val renderMath = appPreferences.readerOptions.renderMath
 
+    val bionicReading = appPreferences.readerOptions.bionicReadingEnabled
+
     var imageVisibility by mutableStateOf(appPreferences.readerOptions.imageVisibility.get())
         private set
 
@@ -86,6 +88,10 @@ class DisplaySettingsViewModel(
 
     fun updateRenderMath(enabled: Boolean) {
         appPreferences.readerOptions.renderMath.set(enabled)
+    }
+
+    fun updateBionicReading(enabled: Boolean) {
+        appPreferences.readerOptions.bionicReadingEnabled.set(enabled)
     }
 
     fun updatePinArticleBars(pinBars: Boolean) {

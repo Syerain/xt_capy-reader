@@ -17,12 +17,15 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +33,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.keepScreenOn
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -42,14 +46,19 @@ import com.capyreader.app.preferences.ArticleVerticalSwipe.LOAD_FULL_CONTENT
 import com.capyreader.app.preferences.ArticleVerticalSwipe.NEXT_ARTICLE
 import com.capyreader.app.preferences.ArticleVerticalSwipe.OPEN_ARTICLE_IN_BROWSER
 import com.capyreader.app.preferences.ArticleVerticalSwipe.PREVIOUS_ARTICLE
+import com.capyreader.app.translation.TranslationSession
 import com.capyreader.app.ui.LocalLinkOpener
 import com.capyreader.app.ui.articles.LocalFullContent
+import com.capyreader.app.ui.articles.reader.LocalBionicReading
+import com.capyreader.app.ui.articles.reader.LocalTranslationSession
 import com.capyreader.app.ui.articles.reader.PageDirection
+import com.capyreader.app.ui.collectChangesWithCurrent
 import com.capyreader.app.ui.collectChangesWithDefault
 import com.capyreader.app.ui.components.pullrefresh.SwipeRefresh
 import com.capyreader.app.ui.components.LocalSnackbarHost
 import com.jocmp.capy.Article
 import com.jocmp.mallet.LinearArticle
+import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 @Composable
@@ -129,6 +138,8 @@ fun ArticleView(
 
     val enableTapPaging by appPreferences.readerOptions.enablePagingTapGesture.collectChangesWithDefault()
     val keepScreenOn by appPreferences.readerOptions.keepScreenOn.collectChangesWithDefault()
+    val bionicReadingDefault by appPreferences.readerOptions.bionicReadingEnabled.collectChangesWithCurrent()
+    var bionicReading by rememberSaveable(article.id) { mutableStateOf(bionicReadingDefault) }
 
     SideEffect {
         scrollState.keepToolbarsHidden = enableTapPaging
@@ -139,6 +150,30 @@ fun ArticleView(
     }
 
     val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
+    val translationScope = rememberCoroutineScope()
+    val translationSession = remember(article.id) {
+        TranslationSession(
+            context = context,
+            appPreferences = appPreferences,
+            scope = translationScope,
+            showMessage = { message ->
+                translationScope.launch {
+                    snackbarHostState.showSnackbar(message)
+                }
+            },
+        )
+    }
+
+    LaunchedEffect(article.id, article.title, flattened) {
+        translationSession.updateContent(article.id, article.title, flattened)
+    }
+
+    DisposableEffect(translationSession) {
+        onDispose {
+            translationSession.dispose()
+        }
+    }
 
     HideNavigationBarWhilePagingEffect(hide = !showToolBar)
 
@@ -146,6 +181,8 @@ fun ArticleView(
 
     CompositionLocalProvider(
         LocalSnackbarHost provides snackbarHostState,
+        LocalTranslationSession provides translationSession,
+        LocalBionicReading provides bionicReading,
     ) {
         BoxWithConstraints(Modifier
             .fillMaxSize()
@@ -219,6 +256,8 @@ fun ArticleView(
                 onDeletePage = onDeletePage,
                 isFullscreen = isFullscreen,
                 onToggleFullscreen = onToggleFullscreen,
+                bionicReadingEnabled = bionicReading,
+                onToggleBionicReading = { bionicReading = !bionicReading },
                 onClose = onBackPressed,
             )
 

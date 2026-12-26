@@ -37,6 +37,7 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -107,6 +108,7 @@ fun ArticleElement(
     idToIndex: Map<String, Int>,
     actions: ReaderActions,
     allowHorizontalScroll: Boolean,
+    elementPath: String = "",
     modifier: Modifier = Modifier,
 ) {
     when (element) {
@@ -116,6 +118,7 @@ fun ArticleElement(
                     linearText = element,
                     idToIndex = idToIndex,
                     actions = actions,
+                    elementPath = elementPath,
                     modifier = modifier,
                 )
             } else {
@@ -134,6 +137,7 @@ fun ArticleElement(
                 image = element,
                 idToIndex = idToIndex,
                 actions = actions,
+                elementPath = elementPath,
                 modifier = modifier,
             )
         }
@@ -143,6 +147,7 @@ fun ArticleElement(
             idToIndex = idToIndex,
             actions = actions,
             allowHorizontalScroll = allowHorizontalScroll,
+            elementPath = elementPath,
             modifier = modifier,
         )
 
@@ -151,6 +156,7 @@ fun ArticleElement(
             idToIndex = idToIndex,
             actions = actions,
             allowHorizontalScroll = allowHorizontalScroll,
+            elementPath = elementPath,
             modifier = modifier,
         )
 
@@ -159,6 +165,7 @@ fun ArticleElement(
             idToIndex = idToIndex,
             actions = actions,
             allowHorizontalScroll = allowHorizontalScroll,
+            elementPath = elementPath,
             modifier = modifier,
         )
 
@@ -193,37 +200,51 @@ fun ParagraphElement(
     linearText: LinearText,
     idToIndex: Map<String, Int>,
     actions: ReaderActions,
+    elementPath: String = "",
     modifier: Modifier = Modifier,
 ) {
     val headingScale = linearText.headingScale
 
-    if (headingScale == null) {
-        TextElement(
-            linearText = linearText,
+    Column(
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = modifier.fillMaxWidth(),
+    ) {
+        if (headingScale == null) {
+            TextElement(
+                linearText = linearText,
+                idToIndex = idToIndex,
+                actions = actions,
+                modifier = Modifier.fillMaxWidth(),
+                bionicReading = LocalBionicReading.current,
+            )
+        } else {
+            val base = LocalTextStyle.current
+            val headingStyle = if (base.fontSize.isSpecified) {
+                base.copy(
+                    fontSize = base.fontSize * headingScale,
+                    lineHeight = base.fontSize * headingScale * 1.3f,
+                    fontWeight = FontWeight.Bold,
+                )
+            } else {
+                base.copy(fontWeight = FontWeight.Bold)
+            }
+
+            ProvideTextStyle(headingStyle) {
+                TextElement(
+                    linearText = linearText,
+                    idToIndex = idToIndex,
+                    actions = actions,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics { heading() },
+                )
+            }
+        }
+
+        TranslationBlock(
+            translationKey = elementPath,
             idToIndex = idToIndex,
             actions = actions,
-            modifier = modifier,
-        )
-        return
-    }
-
-    val base = LocalTextStyle.current
-    val headingStyle = if (base.fontSize.isSpecified) {
-        base.copy(
-            fontSize = base.fontSize * headingScale,
-            lineHeight = base.fontSize * headingScale * 1.3f,
-            fontWeight = FontWeight.Bold,
-        )
-    } else {
-        base.copy(fontWeight = FontWeight.Bold)
-    }
-
-    ProvideTextStyle(headingStyle) {
-        TextElement(
-            linearText = linearText,
-            idToIndex = idToIndex,
-            actions = actions,
-            modifier = modifier.semantics { heading() },
         )
     }
 }
@@ -235,6 +256,7 @@ fun TextElement(
     actions: ReaderActions,
     modifier: Modifier = Modifier,
     softWrap: Boolean = true,
+    bionicReading: Boolean = false,
 ) {
     val renderMath = LocalReaderStyle.current.renderMath
     val mathAnnotations = remember(linearText) {
@@ -250,6 +272,7 @@ fun TextElement(
         idToIndex = idToIndex,
         onLinkClick = actions.onLinkClick,
         renderedMath = inlineMath.keys,
+        bionicReading = bionicReading,
     )
     val density = LocalDensity.current
     val mathColor = LocalTextStyle.current.color.takeOrElse { LocalContentColor.current }
@@ -342,6 +365,7 @@ fun ImageElement(
     image: LinearImage,
     idToIndex: Map<String, Int>,
     actions: ReaderActions,
+    elementPath: String = "",
     modifier: Modifier = Modifier,
 ) {
     val readerStyle = LocalReaderStyle.current
@@ -421,6 +445,7 @@ fun ImageElement(
                     linearText = caption,
                     idToIndex = idToIndex,
                     actions = actions,
+                    elementPath = "$elementPath.caption",
                 )
             }
         }
@@ -432,6 +457,7 @@ private fun CaptionText(
     linearText: LinearText,
     idToIndex: Map<String, Int>,
     actions: ReaderActions,
+    elementPath: String,
 ) {
     val base = LocalTextStyle.current
     val captionStyle = if (base.fontSize.isSpecified) {
@@ -444,11 +470,23 @@ private fun CaptionText(
         base.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 
-    ProvideTextStyle(captionStyle) {
-        TextElement(
-            linearText = linearText,
+    Column(
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        ProvideTextStyle(captionStyle) {
+            TextElement(
+                linearText = linearText,
+                idToIndex = idToIndex,
+                actions = actions,
+                bionicReading = LocalBionicReading.current,
+            )
+        }
+        TranslationBlock(
+            translationKey = elementPath,
             idToIndex = idToIndex,
             actions = actions,
+            compact = true,
         )
     }
 }
@@ -459,6 +497,7 @@ fun BlockQuoteElement(
     idToIndex: Map<String, Int>,
     actions: ReaderActions,
     allowHorizontalScroll: Boolean,
+    elementPath: String = "",
     modifier: Modifier = Modifier,
 ) {
     Row(modifier = modifier.height(IntrinsicSize.Min)) {
@@ -474,12 +513,13 @@ fun BlockQuoteElement(
                 .padding(start = 16.dp, top = 4.dp, bottom = 4.dp)
                 .fillMaxWidth(),
         ) {
-            blockQuote.content.forEach { element ->
+            blockQuote.content.forEachIndexed { index, element ->
                 ArticleElement(
                     element = element,
                     idToIndex = idToIndex,
                     actions = actions,
                     allowHorizontalScroll = allowHorizontalScroll,
+                    elementPath = "$elementPath.quote.$index",
                 )
             }
         }
@@ -492,6 +532,7 @@ fun ListItemElement(
     idToIndex: Map<String, Int>,
     actions: ReaderActions,
     allowHorizontalScroll: Boolean,
+    elementPath: String = "",
     modifier: Modifier = Modifier,
 ) {
     val marker = if (listItem.orderedIndex != null) {
@@ -510,12 +551,13 @@ fun ListItemElement(
             verticalArrangement = Arrangement.spacedBy(paragraphSpacing()),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            listItem.content.forEach { element ->
+            listItem.content.forEachIndexed { index, element ->
                 ArticleElement(
                     element = element,
                     idToIndex = idToIndex,
                     actions = actions,
                     allowHorizontalScroll = allowHorizontalScroll,
+                    elementPath = "$elementPath.item.$index",
                 )
             }
         }
@@ -528,6 +570,7 @@ fun TableElement(
     idToIndex: Map<String, Int>,
     actions: ReaderActions,
     allowHorizontalScroll: Boolean,
+    elementPath: String = "",
     modifier: Modifier = Modifier,
 ) {
     val tableData = remember(table) { table.toTableData() }
@@ -556,13 +599,16 @@ fun TableElement(
                     .padding(4.dp),
             ) {
                 ProvideTextStyle(cellStyle) {
-                    cell.content.forEach { element ->
-                        ArticleElement(
-                            element = element,
-                            idToIndex = idToIndex,
-                            actions = actions,
-                            allowHorizontalScroll = false,
-                        )
+                    CompositionLocalProvider(LocalCompactTranslation provides true) {
+                        cell.content.forEachIndexed { index, element ->
+                            ArticleElement(
+                                element = element,
+                                idToIndex = idToIndex,
+                                actions = actions,
+                                allowHorizontalScroll = false,
+                                elementPath = "$elementPath.table.$row.$column.$index",
+                            )
+                        }
                     }
                 }
             }

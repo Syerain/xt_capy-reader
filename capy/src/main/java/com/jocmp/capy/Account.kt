@@ -16,6 +16,7 @@ import com.jocmp.capy.accounts.forAccount
 import com.jocmp.capy.accounts.local.LocalAccountDelegate
 import com.jocmp.capy.accounts.miniflux.MinifluxAccountDelegate
 import com.jocmp.capy.accounts.reader.buildReaderDelegate
+import com.jocmp.capy.accounts.ssh.SshTunnelManager
 import com.jocmp.capy.articles.ArticleContent
 import com.jocmp.capy.articles.MercuryParser
 import com.jocmp.capy.articles.SortOrder
@@ -63,6 +64,8 @@ data class Account(
     private val userAgent: () -> String,
     private val acceptLanguage: String,
     private val localHttpClient: OkHttpClient = LocalOkHttpClient.forAccount(path = cacheDirectory),
+    private val sshTunnelManager: SshTunnelManager = SshTunnelManager(),
+    private val secretCipher: SecretCipher = PlainTextSecretCipher,
     val delegate: AccountDelegate = when (source) {
         Source.LOCAL -> LocalAccountDelegate(
             database = database,
@@ -87,6 +90,9 @@ data class Account(
                 preferences = preferences,
                 source = source,
                 clientCertManager = clientCertManager,
+                sshTunnelManager = sshTunnelManager,
+                sessionKey = "account:$id",
+                secretCipher = secretCipher,
             ),
             preferences = preferences,
         )
@@ -98,6 +104,9 @@ data class Account(
             path = cacheDirectory,
             preferences = preferences,
             clientCertManager = clientCertManager,
+            sshTunnelManager = sshTunnelManager,
+            sessionKey = "account:$id",
+            secretCipher = secretCipher,
         )
     }
 ) {
@@ -464,6 +473,10 @@ data class Account(
 
     suspend fun starredBookmarksDocument(): String {
         return StarredBookmarksFile(this).bookmarksDocument()
+    }
+
+    suspend fun readHistoryRssDocument(): String {
+        return ReadHistoryRssFile(this).rssDocument()
     }
 
     suspend fun createNotifications(since: ZonedDateTime): List<ArticleNotification> {

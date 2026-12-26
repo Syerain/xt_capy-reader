@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capy_xt_about_attribution_title">归属信息</string>
+    <string name="capy_xt_about_fork_notice">CapyXT 是 Capy Reader 的二次开发分支，遵循 GPLv3 许可证。</string>
+    <string name="capy_xt_about_branch_developer_title">分支开发者：Syerain</string>
+    <string name="capy_xt_about_original_developer_title">原开发者：jocmp</string>
+    <string name="capy_xt_about_original_project">原项目：Capy Reader</string>
+    <string name="capy_xt_about_branch_developer_link" translatable="false">github.com/Syerain</string>
+    <string name="capy_xt_about_original_project_link" translatable="false">github.com/jocmp/capyreader</string>
+</resources>

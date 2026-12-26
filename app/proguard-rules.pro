@@ -42,3 +42,13 @@
 -keep class com.jocmp.** { *; }
 
 -dontwarn com.jocmp.**
+
+# JSch resolves crypto, MAC, key exchange, authentication and compression
+# implementations by configured class name.
+-keep class com.jcraft.jsch.** { *; }
+-dontwarn org.bouncycastle.**
+-dontwarn org.slf4j.**
+-dontwarn com.sun.jna.**
+-dontwarn org.apache.logging.log4j.**
+-dontwarn org.ietf.jgss.**
+-dontwarn org.newsclub.net.unix.**

@@ -27,11 +27,15 @@ private val bylineTextStyle = TextStyle(
     lineHeight = 16.sp * 1.2f,
 )
 
+private const val TITLE_TRANSLATION_KEY = "title"
+
 @Composable
 fun ArticleHeader(
     article: Article,
     onOpenLink: () -> Unit,
     modifier: Modifier = Modifier,
+    idToIndex: Map<String, Int> = emptyMap(),
+    actions: ReaderActions = ReaderActions.none,
 ) {
     val context = LocalContext.current
     val formats = LocalTimeFormats.current
@@ -62,6 +66,12 @@ fun ArticleHeader(
                     .padding(bottom = 8.dp),
             )
         }
+        TranslationBlock(
+            translationKey = TITLE_TRANSLATION_KEY,
+            idToIndex = idToIndex,
+            actions = actions,
+            modifier = Modifier.padding(bottom = 8.dp),
+        )
         Text(
             text = article.byline(context = context, formats = formats),
             style = bylineTextStyle,

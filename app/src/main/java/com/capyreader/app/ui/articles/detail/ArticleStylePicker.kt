@@ -62,6 +62,11 @@ fun ArticleStylePicker(
         mutableFloatStateOf(textSizes.indexOf(titleFontSize).toFloat())
     }
     var titleFollowsBodyFont by remember { mutableStateOf(appPreferences.readerOptions.titleFollowsBodyFont.get()) }
+    val translationFontOption by appPreferences.readerOptions.translationFontFamily.collectChangesWithCurrent()
+    val translationFontSize by appPreferences.readerOptions.translationFontSize.collectChangesWithCurrent()
+    var translationSliderPosition by remember(translationFontSize) {
+        mutableFloatStateOf(textSizes.indexOf(translationFontSize).coerceAtLeast(0).toFloat())
+    }
 
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -171,6 +176,54 @@ fun ArticleStylePicker(
                     checked = titleFollowsBodyFont,
                     title = stringResource(R.string.article_style_title_follow_body_font)
                 )
+            }
+        }
+
+        FormSection(title = stringResource(R.string.translation_reader_style_section)) {
+            RowItem {
+                ArticleFontMenu(
+                    updateFontFamily = { font ->
+                        appPreferences.readerOptions.translationFontFamily.set(font)
+                    },
+                    fontOption = translationFontOption,
+                    labelRes = R.string.translation_reader_font_label,
+                )
+            }
+
+            Column {
+                FormSection(
+                    labelStyle = LabelStyle.COMPACT,
+                    title = stringResource(R.string.translation_reader_font_size_label)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        horizontalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Slider(
+                            steps = textSizes.size - 2,
+                            modifier = Modifier.weight(0.1f),
+                            valueRange = 0f..(textSizes.size - 1).toFloat(),
+                            value = translationSliderPosition,
+                            onValueChange = {
+                                translationSliderPosition = it
+                                FontSize.scale.getOrNull(it.roundToInt())?.let { size ->
+                                    appPreferences.readerOptions.translationFontSize.set(size)
+                                }
+                            }
+                        )
+                        Box(
+                            contentAlignment = Alignment.Center,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                                .padding(vertical = 4.dp)
+                                .widthIn(36.dp)
+                        ) {
+                            Text("$translationFontSize", style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                }
             }
         }
     }

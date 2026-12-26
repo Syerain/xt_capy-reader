@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_reader_button">Translate article</string>
+    <string name="translation_reader_hide">Hide translations</string>
+    <string name="translation_reader_show">Show translations</string>
+    <string name="translation_reader_collapse_all">Collapse all translations</string>
+    <string name="translation_reader_expand_all">Expand all translations</string>
+    <string name="translation_reader_retranslate">Retranslate</string>
+    <string name="translation_reader_collapse_segment">Collapse translation</string>
+    <string name="translation_reader_show_segment">Show translation</string>
+    <string name="translation_reader_translating">Translating…</string>
+    <string name="translation_reader_failed">Translation failed</string>
+    <string name="translation_reader_retry">Retry</string>
+    <string name="translation_reader_style_section">Translations</string>
+    <string name="translation_reader_font_label">Translation font</string>
+    <string name="translation_reader_font_size_label">Translation font size</string>
+</resources>

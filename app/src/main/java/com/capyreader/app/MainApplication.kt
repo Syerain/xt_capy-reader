@@ -10,11 +10,13 @@ import coil3.gif.AnimatedImageDecoder
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import coil3.svg.SvgDecoder
 import coil3.video.VideoFrameDecoder
+import com.capyreader.app.accounts.AccountDataReset
 import com.capyreader.app.common.AndroidLogging
 import com.capyreader.app.preferences.AppPreferences
 import com.capyreader.app.ui.widget.HeadlinesWidgetReceiver
 import com.capyreader.app.ui.widget.SpotlightWidgetReceiver
 import com.google.android.material.color.DynamicColors
+import com.jocmp.capy.AccountManager
 import okhttp3.OkHttpClient
 import com.jocmp.capy.common.launchUI
 import com.jocmp.capy.logging.CapyLog
@@ -35,6 +37,11 @@ class MainApplication : Application(), SingletonImageLoader.Factory {
             workManagerFactory()
             setupCommonModules()
         }
+
+        AccountDataReset.runIfNeeded(
+            accountManager = get<AccountManager>(),
+            appPreferences = get<AppPreferences>(),
+        )
 
         if (get<AppPreferences>().isLoggedIn) {
             loadAccountModules()

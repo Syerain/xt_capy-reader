@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="translation_provider_label">API provider</string>
+    <string name="translation_provider_openai_compatible">OpenAI-compatible endpoint</string>
+    <string name="translation_provider_opencode_go">OpenCode Go (OpenAI-compatible)</string>
+    <string name="translation_opencode_go_endpoint_helper">OpenCode Go uses https://opencode.ai/inference/go/openai/v1 for chat completions. The model list comes from https://opencode.ai/inference/go/v1/models and only includes chat-completions models.</string>
+    <string name="translation_opencode_go_api_key_label">OpenCode Go API key</string>
+    <string name="translation_opencode_go_key_helper">Required for OpenCode Go. Requests identify as CapyXT and include a stable OpenCode session ID.</string>
+    <string name="translation_error_opencode_key_missing">OpenCode Go requires an API key. Set it in Settings > Translation.</string>
+    <string name="translation_api_url_label">API Base URL</string>
+    <string name="translation_api_url_helper">Use a base URL such as https://host/v1 or the full https://host/v1/chat/completions endpoint. Host-only URLs get /v1.</string>
+    <string name="translation_api_key_label">API Key (optional)</string>
+    <string name="translation_api_key_helper">Saved in plain text in the private app settings. Leave empty if the endpoint does not need a key.</string>
+    <string name="translation_show_api_key">Show API key</string>
+    <string name="translation_hide_api_key">Hide API key</string>
+    <string name="translation_model_label">Model ID</string>
+    <string name="translation_model_helper">Type a model ID or fetch the list from the service.</string>
+    <string name="translation_fetch_models">Fetch models</string>
+    <string name="translation_refresh_models">Refresh models</string>
+    <string name="translation_fetching_models">Loading models…</string>
+    <string name="translation_choose_model_title">Choose model</string>
+    <string name="translation_cancel">Cancel</string>
+    <string name="translation_target_language_label">Target language</string>
+    <string name="translation_target_language_helper">Pick a preset or type any language name.</string>
+    <string name="translation_choose_language">Choose language</string>
+    <string name="translation_settings_appearance_section">Appearance</string>
+    <string name="translation_font_size_label">Translation font size</string>
+    <string name="translation_font_family_label">Translation font</string>
+
+    <string name="translation_models_load_failed">Could not load models: %1$s</string>
+    <string name="translation_models_empty">The service returned no models. You can still type a model ID manually.</string>
+
+    <string name="translation_error_not_configured">Set the API URL and model in Translation settings first.</string>
+    <string name="translation_error_no_content">This article has no text to translate.</string>
+    <string name="translation_error_cancelled">Translation cancelled.</string>
+    <string name="translation_error_unknown">Translation failed.</string>
+    <string name="translation_error_invalid_url">Enter a valid http(s) API base URL.</string>
+    <string name="translation_error_invalid_models_response">The translation service returned an unexpected model list.</string>
+    <string name="translation_error_invalid_response">The translation service returned an unexpected response.</string>
+    <string name="translation_error_empty_response">The translation service returned an empty response.</string>
+    <string name="translation_error_http_status">The translation service returned HTTP %1$d.</string>
+    <string name="translation_error_http">The translation service returned HTTP %1$d: %2$s</string>
+    <string name="translation_error_timeout">The translation request timed out.</string>
+    <string name="translation_error_network_generic">Network error while contacting the translation service.</string>
+    <string name="translation_error_network">Network error: %1$s</string>
+
+    <string-array name="translation_preset_languages">
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>English</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>Deutsch</item>
+        <item>Português</item>
+        <item>Italiano</item>
+        <item>Русский</item>
+        <item>العربية</item>
+    </string-array>
+</resources>

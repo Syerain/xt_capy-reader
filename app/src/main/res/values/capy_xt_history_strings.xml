@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="history_export_button_text">Export Reading History</string>
+    <string name="history_exporter_success">Export complete</string>
+    <string name="history_exporter_failure">Export failed</string>
+</resources>

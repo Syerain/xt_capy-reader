@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reader_bionic_reading_enable">Enable bionic reading</string>
+    <string name="reader_bionic_reading_disable">Disable bionic reading</string>
+    <string name="settings_reader_bionic_reading_title">Bionic reading</string>
+    <string name="settings_reader_bionic_reading_subtitle">Start newly opened articles with bold leading letters in words. The reader toolbar can toggle it for the current article only.</string>
+</resources>

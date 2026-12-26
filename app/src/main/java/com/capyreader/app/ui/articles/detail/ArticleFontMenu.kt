@@ -1,6 +1,7 @@
 package com.capyreader.app.ui.articles.detail
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -28,6 +29,7 @@ import com.jocmp.capy.articles.FontOption
 fun ArticleFontMenu(
     updateFontFamily: (fontOption: FontOption) -> Unit,
     fontOption: FontOption,
+    @StringRes labelRes: Int = R.string.article_font_menu_label,
 ) {
     val context = LocalContext.current
     val (expanded, setExpanded) = remember { mutableStateOf(false) }
@@ -46,7 +48,7 @@ fun ArticleFontMenu(
             readOnly = true,
             value = context.translationKey(fontOption),
             onValueChange = {},
-            label = { Text(stringResource(R.string.article_font_menu_label)) },
+            label = { Text(stringResource(labelRes)) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
         )

@@ -2,6 +2,8 @@ package com.jocmp.capy
 
 import com.jocmp.capy.accounts.FaviconPolicy
 import com.jocmp.capy.accounts.Source
+import com.jocmp.capy.accounts.ssh.SshTunnelConfig
+import com.jocmp.capy.accounts.ssh.SshTunnelManager
 import com.jocmp.capy.db.Database
 import java.io.File
 import java.io.FileFilter
@@ -17,6 +19,8 @@ class AccountManager(
     private val clientCertManager: ClientCertManager = ClientCertManager { builder, _ -> builder },
     private val userAgent: () -> String,
     private val acceptLanguage: String,
+    private val sshTunnelManager: SshTunnelManager = SshTunnelManager(),
+    private val secretCipher: SecretCipher = PlainTextSecretCipher,
 ) {
     fun findByID(
         id: String,
@@ -33,6 +37,7 @@ class AccountManager(
         url: String,
         source: Source,
         clientCertAlias: String = "",
+        sshTunnel: SshTunnelConfig? = null,
     ): String {
         val accountID = createAccount(source = source)
 
@@ -41,6 +46,20 @@ class AccountManager(
             preferences.password.set(password)
             preferences.url.set(url)
             preferences.clientCertAlias.set(clientCertAlias)
+
+            if (sshTunnel != null) {
+                preferences.sshTunnelEnabled.set(true)
+                preferences.sshHost.set(sshTunnel.host)
+                preferences.sshPort.set(sshTunnel.port)
+                preferences.sshUsername.set(sshTunnel.username)
+                preferences.sshAuthType.set(sshTunnel.authType)
+                preferences.sshPasswordEncrypted.set(encryptSecret(sshTunnel.password))
+                preferences.sshPrivateKeyEncrypted.set(encryptSecret(sshTunnel.privateKey))
+                preferences.sshPassphraseEncrypted.set(encryptSecret(sshTunnel.passphrase))
+                preferences.sshRemoteHost.set(sshTunnel.remoteHost)
+                preferences.sshRemotePort.set(sshTunnel.remotePort)
+                preferences.sshHostKeyFingerprint.set(sshTunnel.hostKeyFingerprint)
+            }
         }
 
         return accountID
@@ -63,11 +82,28 @@ class AccountManager(
     }
 
     fun removeAccount(accountID: String) {
+        sshTunnelManager.close("account:$accountID")
+
         val accountFile = findAccountFile(accountID)
 
         accountFile?.deleteRecursively()
+        runCatching {
+            File(cacheDirectory.path, accountID).deleteRecursively()
+        }
         databaseProvider.delete(accountID)
         preferenceStoreProvider.delete(accountID)
+    }
+
+    fun removeAllAccounts() {
+        val accounts = accountFolder()
+            .takeIf { it.isDirectory }
+            ?.listFiles()
+            ?.filter { it.isDirectory }
+            .orEmpty()
+
+        accounts.forEach { account ->
+            removeAccount(account.name)
+        }
     }
 
     private fun accountFile(id: String): File {
@@ -96,7 +132,15 @@ class AccountManager(
             clientCertManager = clientCertManager,
             userAgent = userAgent,
             acceptLanguage = acceptLanguage,
+            sshTunnelManager = sshTunnelManager,
+            secretCipher = secretCipher,
         )
+    }
+
+    private fun encryptSecret(value: String): String {
+        if (value.isEmpty()) return ""
+
+        return secretCipher.encrypt(value)
     }
 
     private fun findAccountFile(id: String): File? {

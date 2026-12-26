@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="capy_xt_share_sheet_title">Share article</string>
+    <string name="capy_xt_share_image_title">Render as image &amp; export to gallery</string>
+    <string name="capy_xt_share_image_summary">Save the full article as a JPEG image to Download/capy-xt/export/img</string>
+    <string name="capy_xt_share_rss_title">Export single-item RSS file</string>
+    <string name="capy_xt_share_rss_summary">Save this article as an RSS 2.0 item to Download/capy-xt/export/rss</string>
+    <string name="capy_xt_share_link_title">Share link</string>
+    <string name="capy_xt_share_link_summary">Send the article URL using another app</string>
+    <string name="capy_xt_share_image_exporting">Exporting article image…</string>
+    <string name="capy_xt_share_image_success">Article image saved to Download/capy-xt/export/img</string>
+    <string name="capy_xt_share_image_failure">Failed to export the article image</string>
+    <string name="capy_xt_share_rss_exporting">Exporting RSS file…</string>
+    <string name="capy_xt_share_rss_success">RSS file saved to Download/capy-xt/export/rss</string>
+    <string name="capy_xt_share_rss_failure">Failed to export the RSS file</string>
+    <string name="capy_xt_share_link_unavailable">This article has no link to share</string>
+    <string name="capy_xt_share_image_unavailable">Image unavailable</string>
+</resources>

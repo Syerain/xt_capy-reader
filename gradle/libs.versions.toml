@@ -1,4 +1,5 @@
 [versions]
+jsch = "2.28.10"
 androidx-paging = "3.5.3"
 media3 = "1.11.1"
 coil = "3.6.3"
@@ -63,6 +64,7 @@ coil-svg = { module = "io.coil-kt.coil3:coil-svg", version.ref = "coil" }
 coil-video = { module = "io.coil-kt.coil3:coil-video", version.ref = "coil" }
 converter-scalars = { module = "com.squareup.retrofit2:converter-scalars", version.ref = "retrofit" }
 firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics", version = "20.1.1" }
+jsch = { module = "com.github.mwiede:jsch", version.ref = "jsch" }
 jsoup = { module = "org.jsoup:jsoup", version = "1.24.1" }
 jspecify = { module = "org.jspecify:jspecify", version = "1.0.1" }
 koin-android = { module = "io.insert-koin:koin-android" }
