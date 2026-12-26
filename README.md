@@ -12,13 +12,9 @@ _CapyXT is a community fork of [Capy Reader](https://github.com/jocmp/capyreader
 
 CapyXT is an independent fork of Capy Reader and is not affiliated with the upstream project.
 
-- **Original project:** [Capy Reader](https://github.com/jocmp/capyreader) by the original developer [jocmp](https://github.com/jocmp)
-- **Branch developer:** [Syerain](https://github.com/Syerain)
-- **Application ID:** `cc.moonlink.capyxt`
-- **Version:** `2026.12.1219-XT3` (`versionCode` 12193; downstream builds append a digit, e.g. 12194, 12195)
-- **License:** GNU General Public License v3.0 (see [LICENSE](./LICENSE)), the same license as the original project
+**Original project:** [Capy Reader](https://github.com/jocmp/capyreader)
 
-This fork keeps the source namespace `com.capyreader.app` while using its own application ID, app name, version label, launcher icon, and About attribution.
+This fork (CapyXT) keeps the source namespace `com.capyreader.app` while using its own application ID, app name, version label, launcher icon, and About attribution.
 
 ## New features CapyXT introduced
 
@@ -28,12 +24,6 @@ This fork keeps the source namespace `com.capyreader.app` while using its own ap
 - Paragraph-by-paragraph bilingual translation based on LLM. OpenAI-Compatible provider by default. Also supports opencode/opencode-go.
 - Optional SSH tunnel to establish the connection with custom RSS server.
 - Bionic Reading.
-
-## About
-
-CapyXT uses the package name `cc.moonlink.capyxt` and is installed separately from the upstream app.
-
-Capy Reader is free across all sources. It is available for devices running Android 11 or later.
 
 ## Change Log
 
