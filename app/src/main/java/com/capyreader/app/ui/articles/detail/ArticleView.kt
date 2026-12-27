@@ -83,6 +83,9 @@ fun ArticleView(
     isAudioBuffering: Boolean = false,
     isFullscreen: Boolean = false,
     onToggleFullscreen: () -> Unit = {},
+    canRefreshArticle: Boolean = false,
+    isRefreshingArticle: Boolean = false,
+    onRefreshArticle: () -> Unit = {},
     appPreferences: AppPreferences = koinInject()
 ) {
     val enableHorizontalPager by appPreferences.readerOptions.enableHorizontaPagination.collectChangesWithDefault()
@@ -258,6 +261,9 @@ fun ArticleView(
                 onToggleFullscreen = onToggleFullscreen,
                 bionicReadingEnabled = bionicReading,
                 onToggleBionicReading = { bionicReading = !bionicReading },
+                canRefreshArticle = canRefreshArticle,
+                isRefreshingArticle = isRefreshingArticle,
+                onRefreshArticle = onRefreshArticle,
                 onClose = onBackPressed,
             )
 

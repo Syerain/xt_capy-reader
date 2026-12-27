@@ -12,12 +12,15 @@ import coil3.svg.SvgDecoder
 import coil3.video.VideoFrameDecoder
 import com.capyreader.app.accounts.AccountDataReset
 import com.capyreader.app.common.AndroidLogging
+import com.capyreader.app.common.SshTunnelImageCallFactory
 import com.capyreader.app.preferences.AppPreferences
 import com.capyreader.app.ui.widget.HeadlinesWidgetReceiver
 import com.capyreader.app.ui.widget.SpotlightWidgetReceiver
 import com.google.android.material.color.DynamicColors
 import com.jocmp.capy.AccountManager
+import com.jocmp.capy.accounts.ssh.SshTunnelManager
 import okhttp3.OkHttpClient
+import com.jocmp.capy.common.launchIO
 import com.jocmp.capy.common.launchUI
 import com.jocmp.capy.logging.CapyLog
 import kotlinx.coroutines.MainScope
@@ -25,6 +28,8 @@ import org.koin.android.ext.android.get
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.workmanager.koin.workManagerFactory
 import org.koin.core.context.startKoin
+
+private const val IMAGE_CACHE_GENERATION = 1
 
 class MainApplication : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
@@ -43,6 +48,8 @@ class MainApplication : Application(), SingletonImageLoader.Factory {
             appPreferences = get<AppPreferences>(),
         )
 
+        clearLegacyImageCacheIfNeeded()
+
         if (get<AppPreferences>().isLoggedIn) {
             loadAccountModules()
         }
@@ -50,10 +57,40 @@ class MainApplication : Application(), SingletonImageLoader.Factory {
         loadWidgetPreview()
     }
 
+    /**
+     * XT4 fixes tunnel-backed favicon loading. Drop images cached by earlier builds once so stale
+     * placeholder or failed icon entries are fetched again through the SSH-aware image client.
+     */
+    private fun clearLegacyImageCacheIfNeeded() {
+        val appPreferences = get<AppPreferences>()
+
+        if (appPreferences.imageCacheGeneration.get() >= IMAGE_CACHE_GENERATION) {
+            return
+        }
+
+        MainScope().launchIO {
+            val cleared = runCatching {
+                val imageLoader = SingletonImageLoader.get(this@MainApplication)
+                imageLoader.memoryCache?.clear()
+                imageLoader.diskCache?.clear()
+            }.isSuccess
+
+            if (cleared) {
+                appPreferences.imageCacheGeneration.set(IMAGE_CACHE_GENERATION)
+            }
+        }
+    }
+
     override fun newImageLoader(context: PlatformContext): ImageLoader {
+        val baseClient = get<OkHttpClient>()
+        val callFactory = SshTunnelImageCallFactory(
+            baseClient = baseClient,
+            tunnelManager = get<SshTunnelManager>(),
+        )
+
         return ImageLoader.Builder(context)
             .components {
-                add(OkHttpNetworkFetcherFactory(callFactory = { get<OkHttpClient>() }))
+                add(OkHttpNetworkFetcherFactory(callFactory = { callFactory }))
                 add(AnimatedImageDecoder.Factory())
                 add(SvgDecoder.Factory())
                 add(VideoFrameDecoder.Factory())

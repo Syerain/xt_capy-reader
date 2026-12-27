@@ -62,7 +62,6 @@ fun LoginScreen(
         errorMessage = viewModel.errorMessage,
         onUseApiTokenChange = viewModel::updateUseApiToken,
         additionalFields = additionalFields,
-        showUrlField = !sshState.enabled,
         inputsEnabled = !sshInputsLocked,
         submitEnabled = !sshState.testing,
     )

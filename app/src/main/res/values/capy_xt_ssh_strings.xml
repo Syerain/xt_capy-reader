@@ -17,7 +17,7 @@
     <string name="ssh_label_passphrase">Private key passphrase (optional)</string>
     <string name="ssh_show_passphrase">Show passphrase</string>
     <string name="ssh_hide_passphrase">Hide passphrase</string>
-    <string name="ssh_remote_target_description">The app builds an HTTP service URL from the SSH server-side target host and port. Add a path prefix here only if the RSS service is mounted below the root.</string>
+    <string name="ssh_remote_target_description">When SSH is enabled, the Server URL above is optional. Leave it empty to derive an HTTP URL from the forwarding target below; fill it to keep HTTPS, a custom hostname or a path. Add a path prefix here only when no Server URL is entered.</string>
     <string name="ssh_label_remote_host">Forwarding target host</string>
     <string name="ssh_label_remote_port">Forwarding target port</string>
     <string name="ssh_label_remote_path">Service path prefix (optional)</string>

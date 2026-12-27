@@ -17,7 +17,7 @@
     <string name="ssh_label_passphrase">私钥口令（可选）</string>
     <string name="ssh_show_passphrase">显示口令</string>
     <string name="ssh_hide_passphrase">隐藏口令</string>
-    <string name="ssh_remote_target_description">启用 SSH 后不再需要填写上方服务器地址，应用会按这里的转发目标地址与端口生成 HTTP 服务地址；仅当 RSS 服务部署在子路径下时才填写路径前缀。</string>
+    <string name="ssh_remote_target_description">启用 SSH 后，上方服务器地址可选：留空时按这里的转发目标地址与端口生成 HTTP 服务地址；填写时保留 HTTPS、自定义主机名与路径。仅在上方服务器地址留空且 RSS 服务部署在子路径下时，才需要填写路径前缀。</string>
     <string name="ssh_label_remote_host">转发目标地址</string>
     <string name="ssh_label_remote_port">转发目标端口</string>
     <string name="ssh_label_remote_path">服务路径前缀（可选）</string>

@@ -60,6 +60,8 @@ class AccountManager(
                 preferences.sshRemotePort.set(sshTunnel.remotePort)
                 preferences.sshHostKeyFingerprint.set(sshTunnel.hostKeyFingerprint)
             }
+
+            syncSshRoute(accountID = accountID, preferences = preferences)
         }
 
         return accountID
@@ -82,7 +84,8 @@ class AccountManager(
     }
 
     fun removeAccount(accountID: String) {
-        sshTunnelManager.close("account:$accountID")
+        sshTunnelManager.unregisterRoutes(sessionKey = accountSessionKey(accountID))
+        sshTunnelManager.close(sessionKey = accountSessionKey(accountID))
 
         val accountFile = findAccountFile(accountID)
 
@@ -121,6 +124,8 @@ class AccountManager(
         val pathURI = path.toURI()
         val cacheDirectory = File(cacheDirectory.path, id).toURI()
 
+        syncSshRoute(accountID = id, preferences = preferences)
+
         return Account(
             id = id,
             path = pathURI,
@@ -142,6 +147,23 @@ class AccountManager(
 
         return secretCipher.encrypt(value)
     }
+
+    private fun syncSshRoute(accountID: String, preferences: AccountPreferences) {
+        val sessionKey = accountSessionKey(accountID)
+        val config = runCatching { preferences.sshTunnelConfig(secretCipher) }.getOrNull()
+
+        if (config != null) {
+            sshTunnelManager.registerRoute(
+                serviceUrl = preferences.url.get(),
+                config = config,
+                sessionKey = sessionKey,
+            )
+        } else {
+            sshTunnelManager.unregisterRoutes(sessionKey = sessionKey)
+        }
+    }
+
+    private fun accountSessionKey(accountID: String): String = "account:$accountID"
 
     private fun findAccountFile(id: String): File? {
         return accountFolder().listFiles(AccountFileFilter(id))?.firstOrNull()

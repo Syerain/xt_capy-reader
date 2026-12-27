@@ -44,6 +44,7 @@ class AccountManagerSshTest {
         cipher: SecretCipher,
         root: File = rootFolder.newFolder(),
         cache: File = rootFolder.newFolder(),
+        tunnelManager: SshTunnelManager = SshTunnelManager(cipher),
     ): AccountManager {
         return AccountManager(
             rootFolder = root.toURI(),
@@ -53,7 +54,7 @@ class AccountManagerSshTest {
             faviconPolicy = FakeFaviconPolicy,
             userAgent = { "TestUserAgent" },
             acceptLanguage = "en-US",
-            sshTunnelManager = SshTunnelManager(cipher),
+            sshTunnelManager = tunnelManager,
             secretCipher = cipher,
         )
     }
@@ -111,6 +112,37 @@ class AccountManagerSshTest {
         assertEquals(tunnel.remoteHost, storedTunnel.remoteHost)
         assertEquals(tunnel.remotePort, storedTunnel.remotePort)
         assertEquals(tunnel.hostKeyFingerprint, storedTunnel.hostKeyFingerprint)
+    }
+
+    @Test
+    fun createAccountRegistersTunnelRouteAndRemoveUnregistersIt() {
+        val cipher = PrefixCipher()
+        val tunnelManager = SshTunnelManager(cipher)
+        val manager = buildManager(cipher = cipher, tunnelManager = tunnelManager)
+        val tunnel = SshTunnelConfig(
+            host = "ssh.example.com",
+            port = 22,
+            username = "tunnel-user",
+            authType = SshAuthType.PASSWORD,
+            password = "SSH-PASSWORD",
+            remotePort = 8001,
+        )
+
+        val accountID = manager.createAccount(
+            username = "feed-user",
+            password = "feed-password",
+            url = "https://jwulong.syewiki.top:8001/api/greader.php",
+            source = Source.FRESHRSS,
+            sshTunnel = tunnel,
+        )
+
+        val route = assertNotNull(tunnelManager.routeFor("jwulong.syewiki.top", 8001))
+        assertEquals("account:$accountID", route.sessionKey)
+        assertNull(tunnelManager.routeFor("jwulong.syewiki.top", 443))
+
+        manager.removeAccount(accountID)
+
+        assertNull(tunnelManager.routeFor("jwulong.syewiki.top", 8001))
     }
 
     @Test

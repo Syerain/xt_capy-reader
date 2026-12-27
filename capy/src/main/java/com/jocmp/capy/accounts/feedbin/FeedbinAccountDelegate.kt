@@ -55,6 +55,22 @@ internal class FeedbinAccountDelegate(
     private val taggingRecords = TaggingRecords(database)
     private val savedSearchRecords = SavedSearchRecords(database)
 
+    override val supportsArticleRefresh: Boolean = true
+
+    override suspend fun refreshArticle(articleID: String): Result<Unit> {
+        return withErrorHandling {
+            val response = feedbin.entries(ids = articleID, page = "1").orThrow()
+            val entries = response.body()
+
+            if (entries.isNullOrEmpty()) {
+                throw IOException("Article was not returned by the server")
+            }
+
+            saveEntries(entries, cutoffDate = null)
+            Unit
+        }
+    }
+
     override suspend fun refresh(filter: ArticleFilter, cutoffDate: ZonedDateTime?): Result<Unit> {
         return try {
             refreshFeeds()

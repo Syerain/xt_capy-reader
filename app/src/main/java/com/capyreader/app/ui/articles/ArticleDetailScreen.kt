@@ -134,6 +134,9 @@ fun ArticleDetailScreen(
                 isAudioBuffering = isAudioBuffering,
                 isFullscreen = paneExpansion?.isFullscreen ?: false,
                 onToggleFullscreen = { paneExpansion?.toggleFullscreen() },
+                canRefreshArticle = viewModel.supportsArticleRefresh,
+                isRefreshingArticle = viewModel.isRefreshingArticle,
+                onRefreshArticle = viewModel::refreshArticleAsync,
             )
 
             labelSheetArticleID?.let { id ->

@@ -1225,6 +1225,42 @@ class ReaderAccountDelegateTest {
         }.returns(Response.success(StreamItemsContentsResult(responseItems)))
     }
 
+    @Test
+    fun refreshArticle_refreshesContentWithoutOverwritingLocalState() = runTest {
+        val feed = feedFixture.create(feedID = unreadItem.origin.streamId)
+        ArticleFixture(database).create(
+            id = unreadItem.hexID,
+            feed = feed,
+            read = true,
+            starred = false,
+        )
+        val refreshedItem = unreadItem.copy(
+            title = "Refreshed title",
+            content = Item.Content("<p>Refreshed body</p>"),
+            summary = Summary("Refreshed summary"),
+            categories = emptyList(),
+        )
+
+        stubPostToken()
+        coEvery {
+            googleReader.streamItemsContents(
+                ids = listOf(unreadItem.hexID.taggedItemID),
+                postToken = postToken,
+            )
+        }.returns(Response.success(StreamItemsContentsResult(listOf(refreshedItem))))
+
+        val result = delegate.refreshArticle(unreadItem.hexID)
+
+        assertTrue(result.isSuccess)
+
+        val updated = assertNotNull(ArticleRecords(database).find(unreadItem.hexID))
+
+        assertEquals(expected = "Refreshed title", actual = updated.title)
+        assertEquals(expected = "<p>Refreshed body</p>", actual = updated.contentHTML)
+        assertEquals(expected = true, actual = updated.read)
+        assertEquals(expected = false, actual = updated.starred)
+    }
+
     private fun stubPostToken() {
         coEvery {
             googleReader.token()

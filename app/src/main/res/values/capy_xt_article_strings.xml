@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="article_refresh_action">Refresh article</string>
+    <string name="article_refreshing">Refreshing article</string>
+    <string name="article_refresh_success">Article refreshed</string>
+    <string name="article_refresh_failure">Could not refresh article</string>
+</resources>

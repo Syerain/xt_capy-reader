@@ -153,6 +153,11 @@ data class Account(
     val canSaveArticleExternally: Preference<Boolean>
         get() = preferences.canSaveArticleExternally
 
+    val supportsArticleRefresh: Boolean
+        get() = delegate.supportsArticleRefresh
+
+    suspend fun refreshArticle(articleID: String) = delegate.refreshArticle(articleID)
+
     suspend fun createPage(url: String) = delegate.createPage(url)
 
     suspend fun deletePage(articleID: String) = delegate.deletePage(articleID)

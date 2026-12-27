@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="article_refresh_action">重新拉取文章</string>
+    <string name="article_refreshing">正在重新拉取文章</string>
+    <string name="article_refresh_success">文章已重新拉取</string>
+    <string name="article_refresh_failure">重新拉取文章失败</string>
+</resources>

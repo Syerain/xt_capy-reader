@@ -4,6 +4,12 @@ import com.jocmp.capy.accounts.AddFeedResult
 import java.time.ZonedDateTime
 
 interface AccountDelegate {
+    val supportsArticleRefresh: Boolean
+        get() = false
+
+    suspend fun refreshArticle(articleID: String): Result<Unit> =
+        Result.failure(UnsupportedOperationException())
+
     suspend fun refresh(filter: ArticleFilter, cutoffDate: ZonedDateTime? = null): Result<Unit>
 
     suspend fun markRead(articleIDs: List<String>): Result<Unit>

@@ -39,6 +39,9 @@ class AppPreferences(context: Context) {
     val accountDataGeneration: Preference<Int>
         get() = preferenceStore.getInt("account_data_generation", 0)
 
+    val imageCacheGeneration: Preference<Int>
+        get() = preferenceStore.getInt("image_cache_generation", 0)
+
     val filter: Preference<ArticleFilter>
         get() = preferenceStore.getObject(
             key = "article_filter",

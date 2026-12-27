@@ -559,7 +559,11 @@ class LoginViewModel(
             return
         }
 
-        _url = _url
+        _url = normalizeServiceUrl(_url)
+    }
+
+    private fun normalizeServiceUrl(value: String): String {
+        return value
             .trim()
             .withProtocol
             .withTrailingSeparator
@@ -609,7 +613,7 @@ class LoginViewModel(
     private fun loginError() = Error("Error logging in")
 
     private fun validateLoginInputs(): List<String> = buildList {
-        if (!_sshTunnel.enabled) {
+        if ((!_sshTunnel.enabled || _url.isNotBlank()) && source.hasCustomURL) {
             validateLoginURL()?.let { error -> add(error) }
         }
 
@@ -694,6 +698,10 @@ class LoginViewModel(
     }
 
     private fun buildSshServiceUrl(): String {
+        if (_url.isNotBlank()) {
+            return normalizeServiceUrl(_url)
+        }
+
         return sshServiceUrl(
             source = source,
             remoteHost = _sshTunnel.remoteHost,

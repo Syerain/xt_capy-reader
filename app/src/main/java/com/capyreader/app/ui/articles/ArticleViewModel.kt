@@ -9,6 +9,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.capyreader.app.R
+import com.capyreader.app.common.toast
 import com.capyreader.app.notifications.NotificationHelper
 import com.capyreader.app.preferences.AppPreferences
 import com.jocmp.capy.Account
@@ -62,6 +64,11 @@ class ArticleViewModel(
     var nextArticleID by mutableStateOf<String?>(null)
         private set
 
+    val supportsArticleRefresh = account.supportsArticleRefresh
+
+    var isRefreshingArticle by mutableStateOf(false)
+        private set
+
     val canSaveArticleExternally = account.canSaveArticleExternally.stateIn(viewModelScope)
 
     val source = account.source
@@ -107,6 +114,54 @@ class ArticleViewModel(
             )
             previousArticleID = previous
             nextArticleID = next
+        }
+    }
+
+    fun refreshArticleAsync() {
+        val target = article ?: return
+        if (!supportsArticleRefresh || isRefreshingArticle) return
+
+        isRefreshingArticle = true
+
+        viewModelScope.launchIO {
+            try {
+                val result = account.refreshArticle(target.id)
+
+                result.fold(
+                    onSuccess = {
+                        if (article?.id != target.id) return@fold
+
+                        val refreshed = account.findArticle(target.id) ?: return@fold
+                        val current = article ?: refreshed
+
+                        fullContentJob?.cancel()
+                        userRequestedFullContent = false
+
+                        display(
+                            refreshed.copy(
+                                read = current.read,
+                                starred = current.starred,
+                                content = refreshed.defaultContent,
+                                fullContent = Article.FullContentState.NONE,
+                            )
+                        )
+                        contentRevision++
+
+                        withUIContext {
+                            context.toast(R.string.article_refresh_success)
+                        }
+                    },
+                    onFailure = {
+                        withUIContext {
+                            context.toast(R.string.article_refresh_failure)
+                        }
+                    },
+                )
+            } finally {
+                withUIContext {
+                    isRefreshingArticle = false
+                }
+            }
         }
     }
 

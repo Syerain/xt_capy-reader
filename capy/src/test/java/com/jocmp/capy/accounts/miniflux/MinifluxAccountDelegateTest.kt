@@ -631,4 +631,31 @@ class MinifluxAccountDelegateTest {
         assertEquals(expected = 1, actual = allTaggings.size)
         assertEquals(expected = 0, actual = nonScienceTaggings.size)
     }
+
+    @Test
+    fun refreshArticle_refreshesContentWithoutOverwritingLocalState() = runTest {
+        val articleID = arsTechnicaArticle.id.toString()
+        ArticleFixture(database).create(
+            id = articleID,
+            feed = feedFixture.create(feedID = arsTechnicaArticle.feed_id.toString()),
+            read = true,
+        )
+        val refreshed = arsTechnicaArticle.copy(
+            title = "Refreshed title",
+            content = "<p>Refreshed body</p>",
+        )
+
+        coEvery { miniflux.entry(arsTechnicaArticle.id) }
+            .returns(Response.success(refreshed))
+
+        val result = delegate.refreshArticle(articleID)
+
+        assertTrue(result.isSuccess)
+
+        val updated = assertNotNull(ArticleRecords(database).find(articleID))
+
+        assertEquals(expected = "Refreshed title", actual = updated.title)
+        assertEquals(expected = "<p>Refreshed body</p>", actual = updated.contentHTML)
+        assertEquals(expected = true, actual = updated.read)
+    }
 }

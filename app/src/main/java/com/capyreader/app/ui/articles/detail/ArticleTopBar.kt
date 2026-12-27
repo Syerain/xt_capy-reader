@@ -68,6 +68,9 @@ fun ArticleTopBar(
     onClose: () -> Unit,
     bionicReadingEnabled: Boolean = false,
     onToggleBionicReading: () -> Unit = {},
+    canRefreshArticle: Boolean = false,
+    isRefreshingArticle: Boolean = false,
+    onRefreshArticle: () -> Unit = {},
 ) {
     val containerColor = MaterialTheme.colorScheme.surface
     val labelsActions = LocalLabelsActions.current
@@ -163,6 +166,12 @@ fun ArticleTopBar(
                                     )
                                 }
                             }
+                        }
+                        if (canRefreshArticle) {
+                            ArticleRefreshTopBarAction(
+                                refreshing = isRefreshingArticle,
+                                onRefresh = onRefreshArticle,
+                            )
                         }
                         BionicReadingTopBarAction(
                             enabled = bionicReadingEnabled,

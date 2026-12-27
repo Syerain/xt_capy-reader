@@ -24,13 +24,23 @@ This fork (CapyXT) keeps the source namespace `com.capyreader.app` while using i
 - Paragraph-by-paragraph bilingual translation based on LLM. OpenAI-Compatible provider by default. Also supports opencode/opencode-go.
 - Optional SSH tunnel to establish the connection with custom RSS server.
 - Bionic Reading.
+- Single-article refresh from the source server in the reader.
+- Tunnel-aware RSS favicon and server-image loading for SSH accounts.
+- New CapyXT launcher icon.
 
 ## Change Log
+
+- 2026.12.1219-XT4 versioncode 12194
+	- step. First release.
+	- feat. New app icon.
+	- feat. Add re-fetch button for articles.
+	- feat. Keep the SSH-mode Server URL optional again so HTTPS host/SNI and subpaths can be preserved.
+	- fix. Now ok fetching RSS favicons while using SSH tunnel.
 
 - 2026.12.1219-XT3 versioncode 12193
 	- feat. Hide the original server URL when the SSH tunnel is enabled and derive an HTTP URL from the forwarding target, port and optional path prefix.
 	- feat. Add the OpenCode Go OpenAI-compatible translation provider.
-	- feat. Add bionic reading for article prose with a per-article reader toolbar toggle and a global default setting.
+	- feat. Add bionic reading.
 
 - 2026.12.1219-XT2 versioncode 12192
 	- feat. Add SSH tunnel support.

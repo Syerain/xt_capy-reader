@@ -61,6 +61,33 @@ internal class ReaderAccountDelegate(
     private val taggingRecords = TaggingRecords(database)
     private val savedSearchRecords = SavedSearchRecords(database)
 
+    override val supportsArticleRefresh: Boolean = true
+
+    override suspend fun refreshArticle(articleID: String): Result<Unit> {
+        return withErrorHandling {
+            val response = withPostToken {
+                googleReader.streamItemsContents(
+                    postToken = postToken.get(),
+                    ids = listOf(articleID.taggedItemID),
+                )
+            }
+
+            if (response.code() == 401) throw UnauthorizedError()
+
+            val result = response.body()
+
+            if (!response.isSuccessful || result == null) {
+                throw IOException("Could not refresh article (HTTP ${response.code()})")
+            }
+
+            val item = result.items.firstOrNull { it.hexID == articleID }
+                ?: throw IOException("Article was not returned by the server")
+
+            saveArticles(listOf(item), cutoffDate = null, updateStatus = false)
+            Unit
+        }
+    }
+
     override suspend fun refresh(filter: ArticleFilter, cutoffDate: ZonedDateTime?): Result<Unit> {
         return withErrorHandling {
             if (filter.hasArticlesSelected()) {
@@ -526,7 +553,11 @@ internal class ReaderAccountDelegate(
         saveArticles(result.items, cutoffDate = cutoffDate)
     }
 
-    private fun saveArticles(items: List<Item>, cutoffDate: ZonedDateTime?) {
+    private fun saveArticles(
+        items: List<Item>,
+        cutoffDate: ZonedDateTime?,
+        updateStatus: Boolean = true,
+    ) {
         val articles = items.filterNot { item ->
             database.willAutoDelete(
                 articleID = item.hexID,
@@ -564,12 +595,14 @@ internal class ReaderAccountDelegate(
                         enclosure_type = enclosureType,
                     )
 
-                articleRecords.updateStatus(
-                    articleID = item.hexID,
-                    updatedAt = updated,
-                    read = item.read,
-                    starred = item.starred
-                )
+                if (updateStatus) {
+                    articleRecords.updateStatus(
+                        articleID = item.hexID,
+                        updatedAt = updated,
+                        read = item.read,
+                        starred = item.starred
+                    )
+                }
 
                 item.categories?.forEach { category ->
                     if (labels.contains(category)) {

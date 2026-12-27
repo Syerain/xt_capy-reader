@@ -31,8 +31,8 @@ android {
         applicationId = "cc.moonlink.capyxt"
         minSdk = 30
         targetSdk = 36
-        versionCode = 12193
-        versionName = "2026.12.1219-XT3"
+        versionCode = 12194
+        versionName = "2026.12.1219-XT4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

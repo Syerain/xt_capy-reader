@@ -58,7 +58,6 @@ fun LoginView(
     errorMessage: String? = null,
     onUseApiTokenChange: (Boolean) -> Unit = {},
     additionalFields: (@Composable () -> Unit)? = null,
-    showUrlField: Boolean = true,
     inputsEnabled: Boolean = true,
     submitEnabled: Boolean = true,
 ) {
@@ -103,7 +102,7 @@ fun LoginView(
                     Column(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        if (source.hasCustomURL && showUrlField) {
+                        if (source.hasCustomURL) {
                             UrlField(
                                 onChange = onUrlChange,
                                 url = url,

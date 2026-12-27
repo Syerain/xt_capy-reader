@@ -16,6 +16,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import okhttp3.Dns
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import java.io.IOException
 import java.net.InetAddress
@@ -34,11 +36,71 @@ private const val REDACTED = "[redacted]"
 private val LOOPBACK_ADDRESS: InetAddress =
     InetAddress.getByAddress(byteArrayOf(127, 0, 0, 1))
 
+class SshTunnelRoute internal constructor(
+    val sessionKey: String,
+    val config: SshTunnelConfig,
+    internal val routeKey: String,
+)
+
 class SshTunnelManager(
     private val secretCipher: SecretCipher = PlainTextSecretCipher,
 ) {
     private val tunnels = ConcurrentHashMap<String, CachedTunnel>()
     private val mutexes = ConcurrentHashMap<String, Mutex>()
+    private val routes = ConcurrentHashMap<String, SshTunnelRoute>()
+    private val routeKeysBySession = ConcurrentHashMap<String, MutableSet<String>>()
+    private val routeLock = Any()
+
+    /**
+     * Registers the authority that Coil-style image requests must send through the account tunnel.
+     * Returns true when [serviceUrl] is a valid HTTP(S) URL and the route was stored.
+     */
+    fun registerRoute(
+        serviceUrl: String,
+        config: SshTunnelConfig,
+        sessionKey: String,
+    ): Boolean {
+        val url = serviceUrl.trim().toHttpUrlOrNull() ?: return false
+        val key = routeKey(url.host, url.port)
+
+        synchronized(routeLock) {
+            unregisterRoutesLocked(sessionKey)
+            routes[key] = SshTunnelRoute(
+                sessionKey = sessionKey,
+                config = config,
+                routeKey = key,
+            )
+            routeKeysBySession[sessionKey] = mutableSetOf(key)
+        }
+
+        return true
+    }
+
+    fun unregisterRoutes(sessionKey: String) {
+        synchronized(routeLock) {
+            unregisterRoutesLocked(sessionKey)
+        }
+    }
+
+    fun routeFor(host: String, port: Int): SshTunnelRoute? {
+        return routes[routeKey(host, port)]
+    }
+
+    fun routeFor(url: HttpUrl): SshTunnelRoute? {
+        return routeFor(host = url.host, port = url.port)
+    }
+
+    private fun unregisterRoutesLocked(sessionKey: String) {
+        routeKeysBySession.remove(sessionKey)?.forEach { key ->
+            routes.computeIfPresent(key) { _, current ->
+                if (current.sessionKey == sessionKey) null else current
+            }
+        }
+    }
+
+    private fun routeKey(host: String, port: Int): String {
+        return "${host.lowercase()}:$port"
+    }
 
     suspend fun establish(
         config: SshTunnelConfig,

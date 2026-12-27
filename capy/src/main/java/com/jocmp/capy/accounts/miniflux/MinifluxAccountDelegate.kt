@@ -52,6 +52,18 @@ internal class MinifluxAccountDelegate(
     private val feedRecords = FeedRecords(database)
     private val taggingRecords = TaggingRecords(database)
 
+    override val supportsArticleRefresh: Boolean = true
+
+    override suspend fun refreshArticle(articleID: String): Result<Unit> {
+        return withErrorHandling {
+            val entry = miniflux.entry(articleID.toLong()).orThrow().body()
+                ?: throw IOException("Article was not returned by the server")
+
+            saveEntries(listOf(entry), cutoffDate = null)
+            Unit
+        }
+    }
+
     override suspend fun refresh(filter: ArticleFilter, cutoffDate: ZonedDateTime?): Result<Unit> {
         val startedAt = TimeHelpers.nowUTC()
 
