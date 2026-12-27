@@ -16,7 +16,7 @@ CapyXT is an independent fork of Capy Reader and is not affiliated with the upst
 
 This fork (CapyXT) keeps the source namespace `com.capyreader.app` while using its own application ID, app name, version label, launcher icon, and About attribution.
 
-## New features CapyXT introduced
+## New Features CapyXT Introduced
 
 - A `Forever` option for history retension.
 - Export read history as an RSS 2.0 file.
@@ -28,7 +28,7 @@ This fork (CapyXT) keeps the source namespace `com.capyreader.app` while using i
 - Tunnel-aware RSS favicon and server-image loading for SSH accounts.
 - New CapyXT launcher icon.
 
-## version control
+## Version Control
 
 | field | upstream | capyxt |
 | --- | --- | --- |
