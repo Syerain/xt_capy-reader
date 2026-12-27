@@ -28,6 +28,18 @@ This fork (CapyXT) keeps the source namespace `com.capyreader.app` while using i
 - Tunnel-aware RSS favicon and server-image loading for SSH accounts.
 - New CapyXT launcher icon.
 
+## version control
+
+| field | upstream | capyxt |
+| --- | --- | --- |
+| versionname | 2026.12.1219 | 2026.12.1219-XT4 |
+| versioncode | 1219 | 612194 |
+| tag | 2026.12.1219 | 6.1219.4 |
+
+`XT4` -> version of our feature 'extension'
+
+`612194` -> **6** means 2026 and **4** means XT4
+
 ## Change Log
 
 - 2026.12.1219-XT4 versioncode 12194
