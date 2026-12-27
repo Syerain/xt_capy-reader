@@ -1,6 +1,6 @@
 # CapyXT
 
-<img src="./site/capy.png" width="100px">
+<img src="./site/capyxt.png" width="100px"> 
 
 _CapyXT is a community fork of [Capy Reader](https://github.com/jocmp/capyreader), a smallish RSS reader with support for Feedbin, FreshRSS, Miniflux and local feeds._
 
